@@ -23,6 +23,8 @@
   --alv-zebra: #eef1f6;
   --diff: #fff1b8;
   --diff-ink: #5c4200;
+  --dev: #fbdcd3;
+  --dev-ink: #5e1a0b;
   --not-measured: #5a5a5a;
   --focus: #000;
   --muted-ink: #333;
@@ -620,6 +622,20 @@ pre.code {
   box-shadow: inset 3px 0 0 var(--diff-ink);
 }
 
+.cell.deviates {
+  color: var(--dev-ink);
+  background: var(--dev);
+  box-shadow: inset 3px 0 0 var(--dev-ink);
+}
+
+.cell.deviates.differs {
+  box-shadow: inset 3px 0 0 var(--dev-ink), inset 6px 0 0 var(--diff-ink);
+}
+
+.dev-majority {
+  font-size: 1rem;
+}
+
 .diff-mark {
   display: block;
   font-weight: bold;
@@ -987,7 +1003,8 @@ pre.code {
     border: 1px solid canvastext;
   }
 
-  .cell.differs {
+  .cell.differs,
+  .cell.deviates {
     border: 2px solid canvastext;
   }
 

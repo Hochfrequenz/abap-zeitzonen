@@ -6,7 +6,7 @@ import { icon } from './icons.mjs';
 import { renderPage, pushLink } from './frame.mjs';
 import { representativeInput } from '../../site-src/picker.mjs';
 import { matrixCell } from '../../site-src/result-cells.mjs';
-import { alvTable, columnsFor, headerCells, rowCells, measuredNote, verdict } from './results.mjs';
+import { alvTable, columnsFor, headerCells, rowCells, rowAnchor, measuredNote, verdict } from './results.mjs';
 
 // released_cloud: true, false, or null / missing when it could not be determined.
 const releaseText = (value, lang) =>
@@ -248,7 +248,7 @@ export function apiPage(lang, ctx, api) {
   const bodies = cases.map((c) => {
     const rows = c.variants.map((v) => {
       const cell = cellAt(`${c.id}/${v.id}`);
-      return `<tr><th scope="row"><a href="${esc(variantHref(here, lang, c.id, v.id))}">${esc(v.name[lang])}</a></th>${rowCells(cell, cols, ctx, lang)}</tr>`;
+      return `<tr id="${esc(rowAnchor({ case: c.id, variant: v.id }))}"><th scope="row"><a href="${esc(variantHref(here, lang, c.id, v.id))}">${esc(v.name[lang])}</a></th>${rowCells(cell, cols, ctx, lang, here, { case: c.id, variant: v.id })}</tr>`;
     });
     return `<tbody>
 <tr class="group-row"><th scope="rowgroup" colspan="${width}">${link(here, lang, { type: 'case', id: c.id }, esc(c.name[lang]))} <code>${esc(c.id)}</code></th></tr>
@@ -257,7 +257,7 @@ ${rows.join('\n')}
   });
   const head = `<th scope="col">${esc(T.colCase[lang])}</th>${headerCells(cols, ctx)}`;
   const matrix = groupBox('h-ergebnisse', esc(T.apiMatrix[lang]), `${alvTable(`${T.apiMatrix[lang]}: ${api.name}`, head, bodies, lang)}
-${measuredNote(cols, ctx, lang)}`);
+${measuredNote(cols, ctx, lang, cells)}`);
 
   const body = [
     recommendationBlock(here, lang, ctx, recs),
@@ -308,10 +308,10 @@ ${citing.map((r) => `<li>${verdict(r.verdict, lang)} ${link(here, lang, { type: 
     if (apis.length > 0) {
       const cells = apis.map((a) => matrixCell(ctx.casesJson, a.id, `${c.id}/${v.id}`));
       const cols = columnsFor(cells, ctx, lang);
-      const rows = apis.map((a, i) => `<tr><th scope="row">${link(here, lang, { type: 'api', id: a.id }, `<code>${esc(a.name)}</code>`)}</th>${rowCells(cells[i], cols, ctx, lang)}</tr>`);
+      const rows = apis.map((a, i) => `<tr><th scope="row">${link(here, lang, { type: 'api', id: a.id }, `<code>${esc(a.name)}</code>`)}</th>${rowCells(cells[i], cols, ctx, lang, here, { case: c.id, variant: v.id })}</tr>`);
       const head = `<th scope="col">${esc(T.colApi[lang])}</th>${headerCells(cols, ctx)}`;
       table = `${alvTable(`${label} (${v.id})`, head, [`<tbody>\n${rows.join('\n')}\n</tbody>`], lang)}
-${measuredNote(cols, ctx, lang)}`;
+${measuredNote(cols, ctx, lang, cells)}`;
     }
     return `<section class="group-box" id="${esc(variantAnchor(v.id))}" aria-labelledby="h-${esc(variantAnchor(v.id))}">
 <h2 class="group-title" id="h-${esc(variantAnchor(v.id))}">${esc(label)} <code>${esc(v.id)}</code></h2>

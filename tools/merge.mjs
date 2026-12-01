@@ -6,6 +6,7 @@
 // must not mutate it. `unchanged` is compared order-sensitively (the lists come
 // from the measurement in a fixed order).
 import { canonicalJson } from './checksum.mjs';
+import { findDeviations, formatTimestamp } from './deviations.mjs';
 
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const FIELDS = ['outcome', 'outputs', 'sy_subrc', 'fm_exception', 'message', 'exception', 'unchanged'];
@@ -80,17 +81,14 @@ function withNotes(list, apis) {
   return list.map((a) => (noteOf.has(a.id) ? { ...a, note: noteOf.get(a.id) } : a));
 }
 
-// The not_measured list: the hand-written entries of empfehlungen.json plus
-// the catalogue entries with `skip` (known, but never called), as { api,
-// reason }, the whole list sorted by api id. Where the catalogue knows the
-// api, its SAP name is added as `name` for display.
+// The not_measured list: the hand-written entries of empfehlungen.json as
+// { api, reason }, sorted by api id. Catalogue entries with `skip` (never
+// called, so no result on any system) are not published. Where the catalogue
+// knows the api, its SAP name is added as `name` for display.
 function notMeasured(handWritten, apis) {
   const catalogue = Array.isArray(apis) ? apis : apis?.apis ?? [];
   const nameOf = new Map(catalogue.map((a) => [a.id, a.name]));
-  return [
-    ...handWritten,
-    ...catalogue.filter((a) => a.skip).map((a) => ({ api: a.id, reason: a.skip })),
-  ]
+  return [...handWritten]
     .map((n) => (nameOf.has(n.api) ? { api: n.api, name: nameOf.get(n.api), reason: n.reason } : n))
     .sort((a, b) => cmp(a.api, b.api));
 }
@@ -120,6 +118,14 @@ export function merge({ cases, runs, recommendations, apis }) {
     }
   }
 
+  const apiList = withNotes(unionApis(sortedRuns), apis);
+  // cell.deviates: run -> { majority, apis }, where an api gives another
+  // timestamp than the apis that agree with each other (see deviations.mjs).
+  for (const [key, d] of findDeviations(results, apiList)) {
+    const [api, at, run] = key.split('|');
+    (matrix[api][at].deviates ??= {})[run] = { majority: formatTimestamp(d.majority), apis: d.apis };
+  }
+
   return {
     schema: 1,
     measured: sortedRuns.map((run) => ({
@@ -128,7 +134,7 @@ export function merge({ cases, runs, recommendations, apis }) {
     })),
     zones: Object.fromEntries(sortedRuns.map((run) => [run.run, run.zones])),
     cases: [...caseList],
-    apis: withNotes(unionApis(sortedRuns), apis),
+    apis: apiList,
     results,
     recommendations: recs.recommendations ?? [],
     not_measured: notMeasured(recs.not_measured ?? [], apis),

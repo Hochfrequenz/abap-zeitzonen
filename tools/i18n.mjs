@@ -221,6 +221,10 @@ export const T = {
   // Cell texts shared with the picker: notMeasured, differs, bothSystems,
   // allSystems, result, onlyOn, outcome*, unchanged (site-src/result-cells.mjs).
   ...CELL_TEXT,
+  deviatesLegend: {
+    de: '≠ Dieses Ergebnis weicht vom Ergebnis der Mehrheit vergleichbarer APIs für dieselbe Eingabe ab. Verglichen werden nur Umrechnungs-APIs, die auf die Eingabe reagieren; ohne eindeutige Mehrheit oder mit weniger als drei APIs wird nicht markiert.',
+    en: '≠ This result differs from the result of the majority of comparable APIs for the same input. Only conversion APIs that react to the input are compared; with no clear majority or fewer than three APIs nothing is marked.',
+  },
   listOf: { de: 'Liste: {0}', en: 'List: {0}' },
   measuredOn: { de: 'Gemessen auf', en: 'Measured on' },
   msgE: { de: 'Fehler', en: 'Error' },

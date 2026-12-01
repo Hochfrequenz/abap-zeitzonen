@@ -1,0 +1,42 @@
+{
+  "apis": [
+    {
+      "id": "convert_time_stamp",
+      "name": "CONVERT TIME STAMP",
+      "kind": "statement",
+      "package": "kernel",
+      "released_cloud": true,
+      "direction": "utc-to-local",
+      "systems": ["r3", "s4"],
+      "call": { "type": "adapter", "class": "ZCL_TZM_A_CONVERT_TSTMP", "needs": ["utc_timestamp"] }
+    },
+    {
+      "id": "ib_convert_into_timestamp",
+      "name": "IB_CONVERT_INTO_TIMESTAMP",
+      "kind": "function",
+      "package": "IB00",
+      "released_cloud": false,
+      "direction": "local-to-utc",
+      "systems": ["r3", "s4"],
+      "call": {
+        "type": "function",
+        "function": "IB_CONVERT_INTO_TIMESTAMP",
+        "in": { "I_DATLO": "local_date", "I_TIMLO": "local_time", "I_TZONE": "tz" },
+        "out": ["E_TIMESTAMP"]
+      }
+    },
+    {
+      "id": "tzon_sys_default",
+      "name": "TZON_SYS_DEFAULT",
+      "kind": "function",
+      "package": "SZTZ",
+      "released_cloud": false,
+      "direction": "lookup",
+      "systems": ["r3", "s4"],
+      "skip": {
+        "de": "Schreibt die Zeitzoneneinstellung des Systems und schreibt sie fest; wird deshalb nie aufgerufen.",
+        "en": "Writes and commits the system time zone setting, so it is never called."
+      }
+    }
+  ]
+}

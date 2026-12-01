@@ -1,0 +1,1007 @@
+/*
+ * ABAP time zones: a deliberate homage to the classic GUI of an R/3 system
+ * around 1995. The retro look lives here only; the HTML stays semantic.
+ * Light mode only (the era knew no other). Sizes in rem: 13 px base on the
+ * desktop, 16 px on phones.
+ */
+
+:root {
+  --desktop: #006a6a;
+  --face: #d4d0c8;
+  --work: #dde3ea;
+  --light: #fff;
+  --shadow: #808080;
+  --dark: #404040;
+  --ink: #000;
+  --title-bar: #00007f;
+  --title-ink: #fff;
+  --link: #00007f;
+  --select: #00007f;
+  --select-ink: #fff;
+  --alv-head: #c6ccd6;
+  --alv-group: #b7c4d6;
+  --alv-zebra: #eef1f6;
+  --diff: #fff1b8;
+  --diff-ink: #5c4200;
+  --not-measured: #5a5a5a;
+  --focus: #000;
+  --muted-ink: #333;
+  --grid: #c8ccd2;
+  --backdrop: rgb(0 0 0 / 30%);
+  --font: tahoma, verdana, "MS Sans Serif", sans-serif;
+  --mono: "Courier New", courier, monospace;
+  --target: 1.85rem;
+
+  font-size: 81.25%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--desktop);
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--desktop);
+}
+
+/* ------------------------------------------------------------ basics */
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 2em;
+  padding: 0 0.35em;
+  text-align: center;
+  background: var(--face);
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+}
+
+:focus-visible {
+  outline: 2px dotted var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  background: var(--light);
+  transform: translateY(-300%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ------------------------------------------------------------ window */
+
+.window {
+  max-width: 82rem;
+  margin: 0 auto;
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.title-bar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.25rem 0.15rem 0.4rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--title-ink);
+  background: var(--title-bar);
+}
+
+.title-bar .brand {
+  flex: 1;
+  min-width: 0;
+  color: var(--title-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.title-bar .brand:hover {
+  text-decoration: underline;
+}
+
+.title-bar .brand:focus-visible {
+  outline-color: var(--title-ink);
+}
+
+.icon,
+.traffic-light,
+.msg-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: -0.3em;
+}
+
+.title-icon,
+.window-controls {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.window-controls .icon {
+  width: 1.25rem;
+  height: 1.1rem;
+  padding: 1px;
+  background: var(--face);
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+}
+
+/* ------------------------------------------------------------ menu bar */
+
+.menu-bar {
+  display: flex;
+  align-items: center;
+  padding: 0.1rem 0.25rem;
+  border-bottom: 1px solid var(--shadow);
+  box-shadow: 0 1px 0 var(--light);
+}
+
+.menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.menu-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0.1rem 0.7rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.menu-list a:hover,
+.menu-list a[aria-current="page"] {
+  color: var(--select-ink);
+  background: var(--select);
+}
+
+/* ------------------------------------------------------------ buttons */
+
+.tool-button,
+.push-button,
+.menu-toggle {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0.15rem 0.3rem;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--face);
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  box-shadow: inset -1px -1px 0 var(--shadow);
+}
+
+.push-button {
+  padding: 0.15rem 0.7rem;
+}
+
+/* Only shown on narrow screens with JavaScript (see the phone rules). */
+.menu-toggle {
+  display: none;
+}
+
+.tool-button:active,
+.push-button:active,
+.menu-toggle:active {
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  box-shadow: inset 1px 1px 0 var(--shadow);
+}
+
+.tool-button:disabled,
+.push-button:disabled {
+  color: var(--not-measured);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.tool-button:disabled .icon,
+.push-button:disabled .icon {
+  opacity: 0.4;
+  filter: grayscale(100%);
+}
+
+/* ------------------------------------------------------------ system toolbar */
+
+.system-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--shadow);
+  box-shadow: 0 1px 0 var(--light);
+}
+
+.ok-code-box,
+.tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.tool-group {
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--shadow);
+  box-shadow: inset 1px 0 0 var(--light);
+}
+
+input[type="text"] {
+  min-height: var(--target);
+  padding: 0.15rem 0.35rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--light);
+  border: 2px solid;
+  border-color: var(--shadow) var(--light) var(--light) var(--shadow);
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--dark);
+}
+
+.ok-code {
+  width: 14rem;
+}
+
+/* ------------------------------------------------------------ screen */
+
+.screen {
+  padding: 0.5rem 0.75rem 0.75rem;
+  background: var(--work);
+  border-top: 1px solid var(--light);
+}
+
+.screen-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: bold;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.app-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: var(--target);
+  padding: 0.3rem 0;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--shadow);
+  box-shadow: 0 1px 0 var(--light);
+}
+
+.work-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.work-area p {
+  margin: 0.3rem 0;
+}
+
+.intro {
+  max-width: 60rem;
+}
+
+.purpose-lead {
+  max-width: 60rem;
+  margin-top: 0;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.purpose-list {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 60rem;
+  padding-left: 1.25rem;
+}
+
+.group-box {
+  min-width: 0;
+  padding: 0.6rem 0.75rem 0.75rem;
+  margin: 0;
+  border: 1px solid var(--shadow);
+  box-shadow: inset 1px 1px 0 var(--light), 1px 1px 0 var(--light);
+}
+
+.group-title {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 0.35rem;
+  margin: -1.45rem 0 0.4rem -0.35rem;
+  font-size: 1rem;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  background: var(--work);
+}
+
+legend.group-title {
+  margin: 0;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+}
+
+.field-label {
+  min-width: 10rem;
+  font-weight: normal;
+}
+
+.field-input {
+  width: 16rem;
+  max-width: 100%;
+}
+
+.field-hint {
+  color: var(--muted-ink);
+}
+
+.message-line {
+  padding: 0.3rem 0.5rem;
+  background: var(--light);
+  border: 1px solid var(--shadow);
+}
+
+.result-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.result-area:empty {
+  display: none;
+}
+
+/* time field with the F4 button at its right edge, as on a dynpro */
+.field-with-help {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: stretch;
+  max-width: 100%;
+}
+
+.f4-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0.15rem;
+  margin-left: 0.15rem;
+  cursor: pointer;
+  background: var(--face);
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  box-shadow: inset -1px -1px 0 var(--shadow);
+}
+
+.f4-button:active {
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  box-shadow: inset 1px 1px 0 var(--shadow);
+}
+
+/* result of the picker: the message as heading, then one block per reading */
+.result-title {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.3rem 0.5rem;
+  margin: 0;
+  font-size: 1.15rem;
+  background: var(--light);
+  border: 1px solid var(--shadow);
+  box-shadow: inset 3px 0 0 var(--title-bar);
+}
+
+.result-title[data-type="E"] {
+  box-shadow: inset 4px 0 0 #b00000;
+}
+
+.result-title[data-type="W"] {
+  box-shadow: inset 4px 0 0 #8a6d00;
+}
+
+.result-title[data-type="S"] {
+  box-shadow: inset 4px 0 0 #1f6e1f;
+}
+
+.result-reason {
+  max-width: 60rem;
+}
+
+.result-block .group-title {
+  font-size: 1rem;
+}
+
+/* attribute lists (label left, value right as on a dynpro) */
+
+.attr-list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.attr-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 18rem) 1fr;
+  gap: 0.75rem;
+}
+
+.attr-list dt {
+  overflow-wrap: anywhere;
+}
+
+.attr-list dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.attr-list dd code {
+  padding: 0 0.25rem;
+  white-space: pre-wrap;
+  background: var(--light);
+  border: 1px solid;
+  border-color: var(--shadow) var(--light) var(--light) var(--shadow);
+}
+
+pre.code {
+  padding: 0.4rem 0.6rem;
+  margin: 0.3rem 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  background: var(--light);
+  border: 2px solid;
+  border-color: var(--shadow) var(--light) var(--light) var(--shadow);
+}
+
+.because {
+  padding-left: 1.25rem;
+  margin: 0.25rem 0;
+}
+
+.because li {
+  margin: 0.2rem 0;
+}
+
+.verdict {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ ALV lists */
+
+.alv-wrap {
+  max-width: 100%;
+  max-height: 75vh;
+  overflow: auto;
+  background: var(--light);
+  border: 2px solid;
+  border-color: var(--shadow) var(--light) var(--light) var(--shadow);
+}
+
+.alv {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  line-height: 1.4;
+}
+
+.alv th,
+.alv td {
+  padding: 0.2rem 0.45rem;
+  text-align: left;
+  vertical-align: top;
+  border-right: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+}
+
+.alv thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-weight: bold;
+  white-space: nowrap;
+  background: var(--alv-head);
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  border-style: solid;
+  border-width: 1px;
+}
+
+.alv tbody tr:nth-child(even) {
+  background: var(--alv-zebra);
+}
+
+.alv tbody th {
+  font-weight: normal;
+}
+
+.alv .group-row th {
+  font-weight: bold;
+  background: var(--alv-group);
+}
+
+.col-sub {
+  display: block;
+  font-weight: normal;
+}
+
+.cell-line {
+  display: block;
+}
+
+.cell code.value {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cell.not-measured,
+.cell.not-on-system {
+  font-style: italic;
+  color: var(--not-measured);
+}
+
+.cell.differs {
+  color: var(--diff-ink);
+  background: var(--diff);
+  box-shadow: inset 3px 0 0 var(--diff-ink);
+}
+
+.diff-mark {
+  display: block;
+  font-weight: bold;
+}
+
+.diff-symbol {
+  font-family: var(--font);
+}
+
+.only-on {
+  font-style: italic;
+}
+
+.table-note {
+  font-size: 1rem;
+  color: var(--muted-ink);
+}
+
+/* ------------------------------------------------------------ status bar */
+
+/* Sticky at the bottom of the viewport, so a message (e.g. an unknown OK
+   code) is visible however far the page is scrolled. */
+.status-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: stretch;
+  padding: 0.25rem;
+  background: var(--face);
+  border-top: 1px solid var(--light);
+  box-shadow: 0 -1px 0 var(--shadow);
+}
+
+.message,
+.system-field,
+.lang-box {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0.1rem 0.45rem;
+  border: 1px solid;
+  border-color: var(--shadow) var(--light) var(--light) var(--shadow);
+}
+
+.message {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.msg-icons .msg-icon {
+  display: none;
+}
+
+.message[data-type="E"] .msg-icon-e,
+.message[data-type="W"] .msg-icon-w,
+.message[data-type="S"] .msg-icon-s {
+  display: inline;
+}
+
+.system-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.system-field {
+  font-family: var(--mono);
+}
+
+.lang-box {
+  gap: 0.15rem;
+  min-height: 0;
+  padding: 0;
+}
+
+.lang-current,
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target);
+  min-height: var(--target);
+}
+
+.lang-current {
+  font-weight: bold;
+}
+
+/* ------------------------------------------------------------ dialog */
+
+.sap-dialog {
+  max-width: min(36rem, calc(100vw - 2rem));
+  padding: 0;
+  color: var(--ink);
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.sap-dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.dialog-title {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--title-ink);
+  background: var(--title-bar);
+}
+
+.dialog-text {
+  padding: 0.75rem;
+  margin: 0;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 0.75rem 0.75rem;
+}
+
+/* value help (F4): the list scrolls inside the dialog */
+.sap-dialog.value-help {
+  max-width: min(52rem, calc(100vw - 2rem));
+}
+
+.value-help-list {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.value-help-list .alv-wrap {
+  max-height: 60vh;
+}
+
+.pick-button {
+  min-height: 1.6rem;
+  padding: 0.1rem 0.35rem;
+  font: inherit;
+  color: var(--link);
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.pick-button:hover {
+  color: var(--select-ink);
+  text-decoration: none;
+  background: var(--select);
+}
+
+/* ------------------------------------------------------------ footer */
+
+.page-footer {
+  max-width: 82rem;
+  padding: 0.75rem 0.25rem;
+  margin: 0 auto;
+  color: var(--light);
+}
+
+.page-footer p {
+  margin: 0.3rem 0;
+}
+
+.footer-link {
+  color: var(--light);
+}
+
+.footer-link:focus-visible {
+  outline-color: var(--light);
+}
+
+/* ------------------------------------------------------------ root page */
+
+.root-window {
+  max-width: 44rem;
+}
+
+.root-title {
+  display: block;
+  padding: 0.3rem 0.5rem;
+}
+
+.root-window .work-area {
+  padding: 0.75rem;
+  background: var(--work);
+}
+
+.root-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ------------------------------------------------------------ phones */
+
+@media (width <= 40rem) {
+  :root {
+    --target: 2.75rem;
+
+    font-size: 100%;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  .window {
+    max-width: none;
+    min-height: 100vh;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .window-controls {
+    display: none;
+  }
+
+  .js .menu-toggle {
+    display: inline-flex;
+  }
+
+  .js .menu-bar {
+    flex-wrap: wrap;
+  }
+
+  .js .menu-list {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .js .menu-toggle[aria-expanded="false"] + .menu-list {
+    display: none;
+  }
+
+  .ok-code-box {
+    flex: 1 1 100%;
+  }
+
+  .ok-code {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .tool-group {
+    padding-left: 0;
+    border-left: 0;
+    box-shadow: none;
+  }
+
+  input[type="text"] {
+    font-size: 1rem;
+  }
+
+  .field-input {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .field-with-help {
+    flex: 1 1 100%;
+  }
+
+  .field-with-help .field-input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .pick-button {
+    min-height: var(--target);
+  }
+
+  .value-help-list {
+    padding: 0 0.4rem 0.4rem;
+  }
+
+  .attr-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 0.3rem;
+  }
+
+  .attr-list dt {
+    font-weight: bold;
+  }
+
+  .alv-wrap {
+    max-height: none;
+  }
+
+  .alv thead th {
+    /* On phones the list is not height-limited and scrolls with the page,
+       so a sticky header would stick to nothing; it scrolls away instead. */
+    position: static;
+  }
+
+  .because a,
+  .alv a {
+    display: inline-block;
+    min-height: 1.75rem;
+  }
+
+  .page-footer {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* ------------------------------------------------------------ print */
+
+@media print {
+  body,
+  html {
+    background: var(--light);
+  }
+
+  .menu-bar,
+  .system-toolbar,
+  .app-toolbar,
+  .status-bar,
+  .skip-link,
+  .window-controls {
+    display: none;
+  }
+
+  .alv-wrap {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .page-footer {
+    color: var(--ink);
+  }
+}
+
+/* ------------------------------------------------------------ accessibility */
+
+@media (forced-colors: active) {
+  .tool-button,
+  .push-button,
+  .menu-toggle,
+  .f4-button,
+  .result-title,
+  .group-box,
+  .alv-wrap,
+  .message,
+  .system-field,
+  .lang-box,
+  .sap-dialog,
+  input[type="text"] {
+    border: 1px solid canvastext;
+  }
+
+  .cell.differs {
+    border: 2px solid canvastext;
+  }
+
+  :focus-visible {
+    outline: 2px dotted highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

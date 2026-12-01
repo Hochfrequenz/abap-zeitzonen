@@ -1,0 +1,7 @@
+.mcp.json
+build/
+site/
+node_modules/
+.claude/worktrees/
+test-results/
+playwright-report/

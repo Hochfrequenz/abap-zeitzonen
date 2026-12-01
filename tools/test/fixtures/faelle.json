@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "id": "winter",
+      "name": {
+        "de": "Normaler Wintertag",
+        "en": "Ordinary winter day"
+      },
+      "explanation": {
+        "de": "Winterzeit (MEZ, UTC+1), kein Sonderfall.",
+        "en": "Winter time (CET, UTC+1), no special case."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "mittag",
+          "name": {
+            "de": "Mittags",
+            "en": "Midday"
+          },
+          "inputs": {
+            "local": "2024-01-15T10:00:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "he-doppelt-1",
+      "name": {
+        "de": "Doppelte Stunde im Herbst",
+        "en": "Repeated hour in autumn"
+      },
+      "explanation": {
+        "de": "Am letzten Oktobersonntag kommt 02:30 Uhr zweimal vor.",
+        "en": "On the last Sunday of October 02:30 occurs twice."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "ohne-offset",
+          "name": {
+            "de": "Ohne Offset",
+            "en": "Without offset"
+          },
+          "inputs": {
+            "local": "2024-10-27T02:30:00"
+          }
+        },
+        {
+          "id": "sommerzeit",
+          "name": {
+            "de": "Erstes Mal (Sommerzeit)",
+            "en": "First time (summer time)"
+          },
+          "inputs": {
+            "local": "2024-10-27T02:30:00+02:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "he-doppelt-2",
+      "name": {
+        "de": "Zweites Auftreten der doppelten Stunde",
+        "en": "Second occurrence of the repeated hour"
+      },
+      "explanation": {
+        "de": "Dieselbe Ortszeit, aber nach der Umstellung auf Normalzeit.",
+        "en": "The same local time, but after the switch to standard time."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "normalzeit",
+          "name": {
+            "de": "Zweites Mal (Normalzeit)",
+            "en": "Second time (standard time)"
+          },
+          "inputs": {
+            "local": "2024-10-27T02:30:00+01:00",
+            "utc": "2024-10-27T01:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "initial",
+      "name": {
+        "de": "Initiale Eingabe",
+        "en": "Initial input"
+      },
+      "explanation": {
+        "de": "Datum und Uhrzeit sind initial.",
+        "en": "Date and time are initial."
+      },
+      "kind": "eingabe",
+      "variants": [
+        {
+          "id": "nullen",
+          "name": {
+            "de": "Nur Nullen",
+            "en": "All zeros"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00000000",
+              "time": "000000"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

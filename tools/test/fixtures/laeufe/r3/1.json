@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "run": "r3",
+  "system": {
+    "product": "ERP",
+    "release": "SAP_BASIS 750 SP 0030",
+    "kernel": "753 PL 1100",
+    "db": "HDB",
+    "date": "2026-05-04",
+    "tzone_system": "CET",
+    "user_tzone": "CET",
+    "dst_param": "X"
+  },
+  "part": 1,
+  "of": 2,
+  "apis": [
+    {
+      "id": "convert_time_stamp",
+      "name": "CONVERT TIME STAMP",
+      "kind": "statement",
+      "package": "BASIS",
+      "released_cloud": true,
+      "direction": "local-to-utc"
+    }
+  ],
+  "absent": [
+    {
+      "id": "convert_utclong",
+      "name": "CONVERT UTCLONG",
+      "kind": "statement",
+      "package": "BASIS",
+      "released_cloud": true,
+      "direction": "local-to-utc"
+    }
+  ],
+  "zones": {
+    "CET": {
+      "ttzz": {
+        "tzone": "CET",
+        "zonerule": "CET",
+        "dstrule": "CET"
+      },
+      "ttzr": {
+        "zonerule": "CET",
+        "utcdiff": "010000",
+        "utcsign": "+"
+      },
+      "ttzd": [
+        {
+          "dstrule": "CET",
+          "year": "2024"
+        }
+      ],
+      "ttzdf": [
+        {
+          "dstrule": "CET",
+          "year": "2024"
+        }
+      ],
+      "ttzdv": [
+        {
+          "dstrule": "CET",
+          "year": "2024"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "api": "convert_time_stamp",
+      "case": "winter",
+      "variant": "mittag",
+      "call": "CONVERT DATE d TIME t INTO TIME STAMP ts TIME ZONE tz",
+      "outcome": "value",
+      "outputs": {
+        "timestamp": "20240115090000"
+      },
+      "unchanged": [
+        "date"
+      ]
+    },
+    {
+      "api": "convert_time_stamp",
+      "case": "he-doppelt-1",
+      "variant": "ohne-offset",
+      "call": "CONVERT DATE d TIME t INTO TIME STAMP ts TIME ZONE tz",
+      "outcome": "value",
+      "outputs": {
+        "timestamp": "20241027003000"
+      },
+      "unchanged": []
+    },
+    {
+      "api": "convert_time_stamp",
+      "case": "he-doppelt-2",
+      "variant": "normalzeit",
+      "call": "CONVERT DATE d TIME t INTO TIME STAMP ts TIME ZONE tz",
+      "outcome": "value",
+      "outputs": {
+        "timestamp": "20241027013000"
+      },
+      "unchanged": []
+    },
+    {
+      "api": "convert_time_stamp",
+      "case": "initial",
+      "variant": "nullen",
+      "call": "CONVERT DATE d TIME t INTO TIME STAMP ts TIME ZONE tz",
+      "outcome": "sy-subrc",
+      "outputs": {},
+      "sy_subrc": 8,
+      "unchanged": []
+    }
+  ],
+  "digest": "0c28d4defa02435b250bb263d48cfe4e424dbb5b486729bc414028c18b975446"
+}

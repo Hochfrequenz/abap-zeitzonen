@@ -1,0 +1,2377 @@
+{
+  "cases": [
+    {
+      "id": "winter",
+      "name": {
+        "de": "Normaler Wintertag",
+        "en": "Ordinary winter day"
+      },
+      "explanation": {
+        "de": "Ein gewöhnlicher Januartag in der Winterzeit (MEZ, UTC+1), weit weg von jeder Umstellung. Der Fall prüft die Grundrechnung und dient als Vergleich: Hier sollte jede API dasselbe liefern.",
+        "en": "An ordinary January day in winter time (CET, UTC+1), far from any switch. The case tests the basic conversion and serves as the baseline: every API ought to agree here."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sommer",
+      "name": {
+        "de": "Normaler Sommertag",
+        "en": "Ordinary summer day"
+      },
+      "explanation": {
+        "de": "Ein gewöhnlicher Julitag in der Sommerzeit (MESZ, UTC+2). Der Fall prüft, ob eine API die Sommerzeit überhaupt anwendet.",
+        "en": "An ordinary July day in summer time (CEST, UTC+2). The case tests whether an API applies summer time at all."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-07-15T12:00:00+02:00",
+            "utc": "2026-07-15T10:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fr-vor-2",
+      "name": {
+        "de": "Tag der Umstellung auf Sommerzeit, vor 2 Uhr",
+        "en": "Spring switch day, before 02:00"
+      },
+      "explanation": {
+        "de": "Am 29.03.2026 um 01:30 gilt noch die Winterzeit. Der Fall prüft, ob eine API die Sommerzeit schon ab Mitternacht des Umstellungstags anwendet statt erst ab 02:00. Die letzte Sekunde vor 02:00 steht im Fall des Umschaltmoments im Frühjahr.",
+        "en": "At 01:30 on 29 March 2026, winter time still applies. The case tests whether an API applies summer time from midnight of the switch day instead of from 02:00. The last second before 02:00 is covered by the spring switching moment case."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-03-29T01:30:00+01:00",
+            "utc": "2026-03-29T00:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fr-luecke",
+      "name": {
+        "de": "Tag der Umstellung auf Sommerzeit, in der fehlenden Stunde",
+        "en": "Spring switch day, in the missing hour"
+      },
+      "explanation": {
+        "de": "Am 29.03.2026 springen die Uhren von 02:00 auf 03:00; die Ortszeiten von 02:00:00 bis 02:59:59 gibt es nicht. Der Fall prüft, ob eine API die Eingabe ablehnt, verschiebt oder stillschweigend irgendeinen Zeitpunkt liefert, in der Mitte der Lücke und an ihrer ersten und letzten Sekunde.",
+        "en": "On 29 March 2026 clocks jump from 02:00 to 03:00, so local times from 02:00:00 to 02:59:59 never happen. The case tests whether an API rejects the input, shifts it, or silently returns some instant, in the middle of the gap and at its first and last second."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "ortszeit",
+          "name": {
+            "de": "Ortszeit 02:30",
+            "en": "Local time 02:30"
+          },
+          "inputs": {
+            "local": "2026-03-29T02:30:00"
+          }
+        },
+        {
+          "id": "ortszeit-0200",
+          "name": {
+            "de": "Ortszeit 02:00:00 (erste Sekunde der Lücke)",
+            "en": "Local time 02:00:00 (first second of the gap)"
+          },
+          "inputs": {
+            "local": "2026-03-29T02:00:00"
+          }
+        },
+        {
+          "id": "ortszeit-0259",
+          "name": {
+            "de": "Ortszeit 02:59:59 (letzte Sekunde der Lücke)",
+            "en": "Local time 02:59:59 (last second of the gap)"
+          },
+          "inputs": {
+            "local": "2026-03-29T02:59:59"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fr-nach-3",
+      "name": {
+        "de": "Tag der Umstellung auf Sommerzeit, nach 3 Uhr",
+        "en": "Spring switch day, after 03:00"
+      },
+      "explanation": {
+        "de": "Am 29.03.2026 um 03:30 gilt schon die Sommerzeit. Der Fall prüft, ob eine API die Sommerzeit am Umstellungstag zu spät beginnen lässt, etwa erst am Folgetag. Die erste Sekunde nach der Lücke steht im Fall des Umschaltmoments im Frühjahr.",
+        "en": "At 03:30 on 29 March 2026, summer time already applies. The case tests whether an API starts summer time too late on the switch day, for instance only on the next day. The first second after the gap is covered by the spring switching moment case."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-03-29T03:30:00+02:00",
+            "utc": "2026-03-29T01:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fr-umschalt",
+      "name": {
+        "de": "Der Umschaltmoment im Frühjahr",
+        "en": "Spring switching moment"
+      },
+      "explanation": {
+        "de": "Die letzte Sekunde Winterzeit (00:59:59 UTC) und die erste Sekunde Sommerzeit (01:00:00 UTC) am 29.03.2026, dazu der letzte Bruchteil vor der Grenze als langer Zeitstempel (00:59:59,9999999 UTC). Der Fall prüft, ob eine API die Grenze auf die Sekunde genau zieht oder um eine Sekunde oder eine Stunde daneben liegt, und ob sie Sekundenbruchteile vor der Grenze aufrundet.",
+        "en": "The last second of winter time (00:59:59 UTC) and the first second of summer time (01:00:00 UTC) on 29 March 2026, plus the last fraction before the line as a long time stamp (00:59:59.9999999 UTC). The case tests whether an API draws the line to the second or is off by a second or an hour, and whether it rounds fractions of a second before the line up."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "vor",
+          "name": {
+            "de": "Letzte Sekunde Winterzeit",
+            "en": "Last second of winter time"
+          },
+          "inputs": {
+            "local": "2026-03-29T01:59:59+01:00",
+            "utc": "2026-03-29T00:59:59Z"
+          }
+        },
+        {
+          "id": "nach",
+          "name": {
+            "de": "Erste Sekunde Sommerzeit",
+            "en": "First second of summer time"
+          },
+          "inputs": {
+            "local": "2026-03-29T03:00:00+02:00",
+            "utc": "2026-03-29T01:00:00Z"
+          }
+        },
+        {
+          "id": "vor-bruchteil",
+          "name": {
+            "de": "Langer Zeitstempel 00:59:59,9999999 UTC (letzter Bruchteil Winterzeit)",
+            "en": "Long time stamp 00:59:59.9999999 UTC (last fraction of winter time)"
+          },
+          "inputs": {
+            "raw": {
+              "timestampl": "20260329005959.9999999"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "he-vor-2",
+      "name": {
+        "de": "Tag der Umstellung auf Winterzeit, vor 2 Uhr",
+        "en": "Autumn switch day, before 02:00"
+      },
+      "explanation": {
+        "de": "Am 25.10.2026 von Mitternacht bis 01:59:59 gilt noch die Sommerzeit; in UTC ist es noch der Vortag. Der Fall prüft, ob eine API die Winterzeit schon ab Mitternacht anwendet und dabei auch das Datum verschiebt, und ob sie die letzte Sekunde vor 02:00 noch der Sommerzeit zuordnet.",
+        "en": "From midnight to 01:59:59 on 25 October 2026, summer time still applies. The case tests whether an API applies winter time from midnight, which also shifts the date, because in UTC it is still the previous day, and whether it still assigns the last second before 02:00 to summer time."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-10-25T01:30:00+02:00",
+            "utc": "2026-10-24T23:30:00Z"
+          }
+        },
+        {
+          "id": "mitternacht",
+          "name": {
+            "de": "00:00:00 MESZ (Mitternacht des Umstellungstags)",
+            "en": "00:00:00 CEST (midnight of the switch day)"
+          },
+          "inputs": {
+            "local": "2026-10-25T00:00:00+02:00",
+            "utc": "2026-10-24T22:00:00Z"
+          }
+        },
+        {
+          "id": "letzte-sekunde",
+          "name": {
+            "de": "01:59:59 MESZ (letzte Sekunde vor 02:00)",
+            "en": "01:59:59 CEST (last second before 02:00)"
+          },
+          "inputs": {
+            "local": "2026-10-25T01:59:59+02:00",
+            "utc": "2026-10-24T23:59:59Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "he-doppelt-1",
+      "name": {
+        "de": "Doppelte Stunde, erstes Mal (noch Sommerzeit)",
+        "en": "Repeated hour, first time (still summer time)"
+      },
+      "explanation": {
+        "de": "Am 25.10.2026 laufen die Uhren von 02:00 bis 03:00 zweimal; beim ersten Mal gilt noch die Sommerzeit (MESZ). Ohne Offset sind 02:00:00, 02:30 und 02:59:59 mehrdeutig. Der Fall prüft, ob eine API diesen ersten Durchlauf ab seiner ersten Sekunde richtig umrechnet (seine letzte Sekunde steht im Fall des Umschaltmoments im Herbst) und ob sie bei der Eingabe ohne Offset eine der beiden Lesarten wählt oder die Eingabe ablehnt.",
+        "en": "On 25 October 2026 the clocks run from 02:00 to 03:00 twice; the first time, summer time (CEST) still applies. Without an offset, 02:00:00, 02:30 and 02:59:59 are ambiguous. The case tests whether an API converts this first pass correctly from its first second on (its last second is covered by the autumn switching moment case), and whether for the input without an offset it picks one reading or rejects the input."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "sommerzeit",
+          "name": {
+            "de": "02:30 MESZ",
+            "en": "02:30 CEST"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:30:00+02:00",
+            "utc": "2026-10-25T00:30:00Z"
+          }
+        },
+        {
+          "id": "ohne-offset",
+          "name": {
+            "de": "02:30 ohne Offset",
+            "en": "02:30 without an offset"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:30:00"
+          }
+        },
+        {
+          "id": "sommerzeit-0200",
+          "name": {
+            "de": "02:00:00 MESZ (Beginn der doppelten Stunde)",
+            "en": "02:00:00 CEST (start of the repeated hour)"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:00:00+02:00",
+            "utc": "2026-10-25T00:00:00Z"
+          }
+        },
+        {
+          "id": "ohne-offset-0200",
+          "name": {
+            "de": "02:00:00 ohne Offset",
+            "en": "02:00:00 without an offset"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:00:00"
+          }
+        },
+        {
+          "id": "ohne-offset-0259",
+          "name": {
+            "de": "02:59:59 ohne Offset",
+            "en": "02:59:59 without an offset"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:59:59"
+          }
+        }
+      ]
+    },
+    {
+      "id": "he-doppelt-2",
+      "name": {
+        "de": "Doppelte Stunde, zweites Mal (schon Winterzeit)",
+        "en": "Repeated hour, second time (already winter time)"
+      },
+      "explanation": {
+        "de": "Dieselben Ortszeiten 02:00:00 bis 02:59:59 am 25.10.2026, jetzt aber nach der Umstellung auf MEZ, eine Stunde später als beim ersten Mal; 02:59:59 MEZ (01:59:59 UTC) ist die letzte Sekunde der doppelten Stunde. Der Fall prüft, ob eine API diesen zweiten Durchlauf überhaupt darstellen kann (seine erste Sekunde steht im Fall des Umschaltmoments im Herbst); die Varianten ohne Offset sind dieselben mehrdeutigen Eingaben wie beim ersten Mal, bei denen eine API eine Lesart wählen oder die Eingabe ablehnen muss.",
+        "en": "The same local times 02:00:00 to 02:59:59 on 25 October 2026, but after the switch to CET, one hour later than the first time; 02:59:59 CET (01:59:59 UTC) is the last second of the repeated hour. The case tests whether an API can represent this second pass at all (its first second is covered by the autumn switching moment case); the variants without an offset are the same ambiguous inputs as the first time, for which an API has to pick one reading or reject the input."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "winterzeit",
+          "name": {
+            "de": "02:30 MEZ",
+            "en": "02:30 CET"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:30:00+01:00",
+            "utc": "2026-10-25T01:30:00Z"
+          }
+        },
+        {
+          "id": "ohne-offset",
+          "name": {
+            "de": "02:30 ohne Offset",
+            "en": "02:30 without an offset"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:30:00"
+          }
+        },
+        {
+          "id": "winterzeit-0259",
+          "name": {
+            "de": "02:59:59 MEZ (Ende der doppelten Stunde)",
+            "en": "02:59:59 CET (end of the repeated hour)"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:59:59+01:00",
+            "utc": "2026-10-25T01:59:59Z"
+          }
+        },
+        {
+          "id": "ohne-offset-0200",
+          "name": {
+            "de": "02:00:00 ohne Offset",
+            "en": "02:00:00 without an offset"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:00:00"
+          }
+        },
+        {
+          "id": "ohne-offset-0259",
+          "name": {
+            "de": "02:59:59 ohne Offset",
+            "en": "02:59:59 without an offset"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:59:59"
+          }
+        }
+      ]
+    },
+    {
+      "id": "he-nach-3",
+      "name": {
+        "de": "Tag der Umstellung auf Winterzeit, nach 3 Uhr",
+        "en": "Autumn switch day, after 03:00"
+      },
+      "explanation": {
+        "de": "Am 25.10.2026 um 03:00:00 und um 03:30 gilt wieder die Winterzeit; 03:00:00 MEZ (02:00:00 UTC) ist der erste Zeitpunkt nach der doppelten Stunde. Der Fall prüft, ob eine API die Sommerzeit über die Umstellung hinaus bis zum Tagesende verlängert.",
+        "en": "At 03:00:00 and at 03:30 on 25 October 2026, winter time applies again; 03:00:00 CET (02:00:00 UTC) is the first instant after the repeated hour. The case tests whether an API keeps summer time past the switch until the end of the day."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-10-25T03:30:00+01:00",
+            "utc": "2026-10-25T02:30:00Z"
+          }
+        },
+        {
+          "id": "erste-sekunde",
+          "name": {
+            "de": "03:00:00 MEZ (erste Sekunde nach der doppelten Stunde)",
+            "en": "03:00:00 CET (first second after the repeated hour)"
+          },
+          "inputs": {
+            "local": "2026-10-25T03:00:00+01:00",
+            "utc": "2026-10-25T02:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "he-umschalt",
+      "name": {
+        "de": "Der Umschaltmoment im Herbst",
+        "en": "Autumn switching moment"
+      },
+      "explanation": {
+        "de": "Die letzte Sekunde Sommerzeit (00:59:59 UTC) und die erste Sekunde Winterzeit (01:00:00 UTC) am 25.10.2026; die Ortszeit springt dabei von 02:59:59 zurück auf 02:00:00. Dazu kommt der letzte Bruchteil vor der Grenze als langer Zeitstempel (00:59:59,9999999 UTC). Der Fall prüft, ob eine API die Grenze auf die Sekunde genau zieht und ob sie Sekundenbruchteile vor der Grenze aufrundet.",
+        "en": "The last second of summer time (00:59:59 UTC) and the first second of winter time (01:00:00 UTC) on 25 October 2026; local time jumps back from 02:59:59 to 02:00:00. Added to that is the last fraction before the line as a long time stamp (00:59:59.9999999 UTC). The case tests whether an API draws the line to the second and whether it rounds fractions of a second before the line up."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "vor",
+          "name": {
+            "de": "Letzte Sekunde Sommerzeit",
+            "en": "Last second of summer time"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:59:59+02:00",
+            "utc": "2026-10-25T00:59:59Z"
+          }
+        },
+        {
+          "id": "nach",
+          "name": {
+            "de": "Erste Sekunde Winterzeit",
+            "en": "First second of winter time"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:00:00+01:00",
+            "utc": "2026-10-25T01:00:00Z"
+          }
+        },
+        {
+          "id": "vor-bruchteil",
+          "name": {
+            "de": "Langer Zeitstempel 00:59:59,9999999 UTC (letzter Bruchteil Sommerzeit)",
+            "en": "Long time stamp 00:59:59.9999999 UTC (last fraction of summer time)"
+          },
+          "inputs": {
+            "raw": {
+              "timestampl": "20261025005959.9999999"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abend-sommer",
+      "name": {
+        "de": "Später Abend in UTC, in Deutschland schon der nächste Tag (Sommer)",
+        "en": "Late evening in UTC, already the next day in Germany (summer)"
+      },
+      "explanation": {
+        "de": "22:30 UTC am 15.07.2026 ist in Deutschland schon 00:30 MESZ am 16.07. Der Fall prüft, ob eine API beim Umrechnen auch das Datum weiterzählt, nicht nur die Uhrzeit.",
+        "en": "22:30 UTC on 15 July 2026 is already 00:30 CEST on 16 July in Germany. The case tests whether an API rolls the date over as well, not just the time of day."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-07-16T00:30:00+02:00",
+            "utc": "2026-07-15T22:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "abend-winter",
+      "name": {
+        "de": "Später Abend in UTC, in Deutschland schon der nächste Tag (Winter)",
+        "en": "Late evening in UTC, already the next day in Germany (winter)"
+      },
+      "explanation": {
+        "de": "23:30 UTC am 15.01.2026 ist in Deutschland schon 00:30 MEZ am 16.01.; im Winter wechselt das Datum eine Stunde später als im Sommer. Der Fall prüft, ob eine API auch im Winter mit dem Sommer-Offset rechnet; dann läge sie zwischen 22:30 und 23:30 UTC beim Datum falsch.",
+        "en": "23:30 UTC on 15 January 2026 is already 00:30 CET on 16 January in Germany; in winter the date changes one hour later than in summer. The case tests whether an API uses the summer offset in winter as well, which would give the wrong date between 22:30 and 23:30 UTC."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-01-16T00:30:00+01:00",
+            "utc": "2026-01-15T23:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fr-abend",
+      "name": {
+        "de": "Tag der Zeitumstellung (Frühjahr) nach 22 Uhr UTC",
+        "en": "Spring switch day, after 22:00 UTC"
+      },
+      "explanation": {
+        "de": "22:30 UTC am Umstellungstag 29.03.2026 ist 00:30 MESZ am 30.03. Der Fall prüft, ob eine API am Umstellungstag noch den Winter-Offset (+01:00) verwendet; dann ergäbe sich 23:30 am 29.03., also ein falsches Datum.",
+        "en": "22:30 UTC on the switch day, 29 March 2026, is 00:30 CEST on 30 March. The case tests whether an API still uses the winter offset (+01:00) on the switch day, which would give 23:30 on 29 March, the wrong date."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-03-30T00:30:00+02:00",
+            "utc": "2026-03-29T22:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "he-abend",
+      "name": {
+        "de": "Tag der Zeitumstellung (Herbst) nach 23 Uhr UTC",
+        "en": "Autumn switch day, after 23:00 UTC"
+      },
+      "explanation": {
+        "de": "23:30 UTC am Umstellungstag 25.10.2026 ist 00:30 MEZ am 26.10. Der Fall prüft, ob eine API am Umstellungstag noch den Sommer-Offset (+02:00) verwendet; dann ergäbe sich 01:30 statt 00:30.",
+        "en": "23:30 UTC on the switch day, 25 October 2026, is 00:30 CET on 26 October. The case tests whether an API still uses the summer offset (+02:00) on the switch day, which would give 01:30 instead of 00:30."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2026-10-26T00:30:00+01:00",
+            "utc": "2026-10-25T23:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "silvester",
+      "name": {
+        "de": "Jahreswechsel",
+        "en": "Year rollover (New Year’s Eve)"
+      },
+      "explanation": {
+        "de": "23:30 UTC am 31.12.2026 ist in Deutschland schon 00:30 MEZ am 01.01.2027; genau um 23:00:00 UTC beginnt dort das neue Jahr, 22:59:59 UTC ist die letzte Sekunde des alten. Der Fall prüft, ob eine API Tag, Monat und Jahr zugleich weiterzählt, und zwar genau an der richtigen Sekunde.",
+        "en": "23:30 UTC on 31 December 2026 is already 00:30 CET on 1 January 2027 in Germany; the new year starts there at exactly 23:00:00 UTC, and 22:59:59 UTC is the last second of the old one. The case tests whether an API rolls over day, month and year at once, and at exactly the right second."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "zeitpunkt",
+          "name": {
+            "de": "Zeitpunkt",
+            "en": "Instant"
+          },
+          "inputs": {
+            "local": "2027-01-01T00:30:00+01:00",
+            "utc": "2026-12-31T23:30:00Z"
+          }
+        },
+        {
+          "id": "mitternacht",
+          "name": {
+            "de": "31.12.2026 23:00:00 UTC (01.01.2027 00:00:00 MEZ)",
+            "en": "31 Dec 2026 23:00:00 UTC (1 Jan 2027 00:00:00 CET)"
+          },
+          "inputs": {
+            "local": "2027-01-01T00:00:00+01:00",
+            "utc": "2026-12-31T23:00:00Z"
+          }
+        },
+        {
+          "id": "letzte-sekunde",
+          "name": {
+            "de": "31.12.2026 22:59:59 UTC (23:59:59 MEZ, letzte Sekunde des Jahres)",
+            "en": "31 Dec 2026 22:59:59 UTC (23:59:59 CET, last second of the year)"
+          },
+          "inputs": {
+            "local": "2026-12-31T23:59:59+01:00",
+            "utc": "2026-12-31T22:59:59Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schalttag",
+      "name": {
+        "de": "Schalttag",
+        "en": "Leap day"
+      },
+      "explanation": {
+        "de": "Der 29.02.2024 als gewöhnlicher Mittag, als Ziel eines Datumswechsels vom 28.02. und als Ausgangspunkt eines Wechsels in den März; dazu der 29.02.2000, den es nur nach der 400-Jahre-Regel gibt. Der Fall prüft, ob eine API den Schalttag kennt und nicht vom 28.02. direkt zum 01.03. springt. Die Tage 29.02.2026 und 29.02.2100, die es nicht gibt, stehen im Fall der ungültigen Eingaben.",
+        "en": "29 February 2024 as an ordinary midday, as the day reached by rolling over from 28 February, and as the day that rolls over into March; plus 29 February 2000, which exists only by the 400-year rule. The case tests whether an API knows the leap day rather than jumping from 28 February straight to 1 March. The non-existent days 29 February 2026 and 29 February 2100 are in the case of invalid inputs."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "mittag",
+          "name": {
+            "de": "29.02.2024 11:00 UTC (12:00 MEZ)",
+            "en": "29 Feb 2024 11:00 UTC (12:00 CET)"
+          },
+          "inputs": {
+            "local": "2024-02-29T12:00:00+01:00",
+            "utc": "2024-02-29T11:00:00Z"
+          }
+        },
+        {
+          "id": "utc-28-23-30",
+          "name": {
+            "de": "28.02.2024 23:30 UTC (29.02. 00:30 MEZ)",
+            "en": "28 Feb 2024 23:30 UTC (29 Feb 00:30 CET)"
+          },
+          "inputs": {
+            "local": "2024-02-29T00:30:00+01:00",
+            "utc": "2024-02-28T23:30:00Z"
+          }
+        },
+        {
+          "id": "utc-29-23-30",
+          "name": {
+            "de": "29.02.2024 23:30 UTC (01.03. 00:30 MEZ)",
+            "en": "29 Feb 2024 23:30 UTC (1 Mar 00:30 CET)"
+          },
+          "inputs": {
+            "local": "2024-03-01T00:30:00+01:00",
+            "utc": "2024-02-29T23:30:00Z"
+          }
+        },
+        {
+          "id": "2000-mittag",
+          "name": {
+            "de": "29.02.2000 12:00 UTC (Schaltjahr nach der 400-Jahre-Regel)",
+            "en": "29 Feb 2000 12:00 UTC (leap year by the 400-year rule)"
+          },
+          "inputs": {
+            "local": "2000-02-29T13:00:00+01:00",
+            "utc": "2000-02-29T12:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fr-2024-monatsende",
+      "name": {
+        "de": "Umstellung am Monatsletzten (31.03.2024)",
+        "en": "Switch on the last day of the month (31 March 2024)"
+      },
+      "explanation": {
+        "de": "2024 fiel die Umstellung auf Sommerzeit auf den 31. März, den letzten Tag des Monats. Der Fall prüft Regeln, die den Umstellungstag als „letzten Sonntag“ berechnen, an der Monatsgrenze: die Sekunden um den Umschaltmoment und die fehlende Stunde.",
+        "en": "In 2024 the switch to summer time fell on 31 March, the last day of the month. The case tests rules that compute the switch day as the “last Sunday” right at the month boundary: the seconds around the switching moment and the missing hour."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "vor",
+          "name": {
+            "de": "Letzte Sekunde Winterzeit",
+            "en": "Last second of winter time"
+          },
+          "inputs": {
+            "local": "2024-03-31T01:59:59+01:00",
+            "utc": "2024-03-31T00:59:59Z"
+          }
+        },
+        {
+          "id": "nach",
+          "name": {
+            "de": "Erste Sekunde Sommerzeit",
+            "en": "First second of summer time"
+          },
+          "inputs": {
+            "local": "2024-03-31T03:00:00+02:00",
+            "utc": "2024-03-31T01:00:00Z"
+          }
+        },
+        {
+          "id": "luecke",
+          "name": {
+            "de": "Ortszeit 02:30 (gibt es nicht)",
+            "en": "Local time 02:30 (does not exist)"
+          },
+          "inputs": {
+            "local": "2024-03-31T02:30:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "historisch",
+      "name": {
+        "de": "SAP-Regeln vor 1996 und vor 1990",
+        "en": "Dates before 1996 and before 1990"
+      },
+      "explanation": {
+        "de": "Bis 1995 endete die Sommerzeit in Deutschland am letzten Sonntag im September, nicht im Oktober; der 30.09.1990 und der 24.09.1995 waren solche Sonntage. 1996 endete sie zum ersten Mal am letzten Sonntag im Oktober (27.10.1996). Erst seit 1980 gibt es in Deutschland wieder Sommerzeit; 1980 begann sie am 06.04. Der Fall prüft, ob die Zeitzonenregeln im System für alte Zeitpunkte die damals gültigen Regeln anwenden oder die heutigen zurückrechnen. Vor 1996 sind die Eingaben nur in UTC oder als rohes Datum mit Uhrzeit angegeben, weil die richtige Ortszeit genau die Frage ist.",
+        "en": "Until 1995, summer time in Germany ended on the last Sunday of September, not October; 30 September 1990 and 24 September 1995 were such Sundays. In 1996 it ended on the last Sunday of October (27 October 1996) for the first time. Germany only reintroduced summer time in 1980; in 1980 it started on 6 April. The case tests whether the system’s time zone rules apply the rules in force back then or project today’s rules into the past. Before 1996 the inputs are given in UTC only or as a raw date and time, because the correct local time is exactly what is in question."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "1990-september",
+          "name": {
+            "de": "30.09.1990 01:30 UTC (Ende der Sommerzeit im September)",
+            "en": "30 Sep 1990 01:30 UTC (summer time ending in September)"
+          },
+          "inputs": {
+            "utc": "1990-09-30T01:30:00Z"
+          }
+        },
+        {
+          "id": "1985-sommer",
+          "name": {
+            "de": "15.07.1985 12:00 UTC (Sommerzeit gilt in Deutschland)",
+            "en": "15 Jul 1985 12:00 UTC (summer time in force in Germany)"
+          },
+          "inputs": {
+            "utc": "1985-07-15T12:00:00Z"
+          }
+        },
+        {
+          "id": "1970-epoche",
+          "name": {
+            "de": "01.01.1970 00:00:00 UTC (Unix-Epoche)",
+            "en": "1 Jan 1970 00:00:00 UTC (Unix epoch)"
+          },
+          "inputs": {
+            "utc": "1970-01-01T00:00:00Z"
+          }
+        },
+        {
+          "id": "1979-sommer",
+          "name": {
+            "de": "15.07.1979 12:00 UTC (vor 1980 keine Sommerzeit)",
+            "en": "15 Jul 1979 12:00 UTC (no summer time before 1980)"
+          },
+          "inputs": {
+            "utc": "1979-07-15T12:00:00Z"
+          }
+        },
+        {
+          "id": "1980-april",
+          "name": {
+            "de": "01.04.1980 12:00 UTC (vor der ersten Umstellung 1980)",
+            "en": "1 Apr 1980 12:00 UTC (before the first switch of 1980)"
+          },
+          "inputs": {
+            "utc": "1980-04-01T12:00:00Z"
+          }
+        },
+        {
+          "id": "1980-umschalt-vor",
+          "name": {
+            "de": "06.04.1980 00:59:59 UTC (letzte Sekunde vor der ersten Sommerzeit)",
+            "en": "6 Apr 1980 00:59:59 UTC (last second before the first summer time)"
+          },
+          "inputs": {
+            "utc": "1980-04-06T00:59:59Z"
+          }
+        },
+        {
+          "id": "1980-umschalt-nach",
+          "name": {
+            "de": "06.04.1980 01:00:00 UTC (erste Sekunde der ersten Sommerzeit)",
+            "en": "6 Apr 1980 01:00:00 UTC (first second of the first summer time)"
+          },
+          "inputs": {
+            "utc": "1980-04-06T01:00:00Z"
+          }
+        },
+        {
+          "id": "1990-maerz",
+          "name": {
+            "de": "25.03.1990 01:00:00 UTC (Beginn der Sommerzeit 1990)",
+            "en": "25 Mar 1990 01:00:00 UTC (start of summer time 1990)"
+          },
+          "inputs": {
+            "utc": "1990-03-25T01:00:00Z"
+          }
+        },
+        {
+          "id": "1990-september-umschalt",
+          "name": {
+            "de": "30.09.1990 01:00:00 UTC (Ende der Sommerzeit 1990)",
+            "en": "30 Sep 1990 01:00:00 UTC (end of summer time 1990)"
+          },
+          "inputs": {
+            "utc": "1990-09-30T01:00:00Z"
+          }
+        },
+        {
+          "id": "1990-oktober",
+          "name": {
+            "de": "15.10.1990 12:00 UTC (nach dem Ende im September, vor einem Ende im Oktober)",
+            "en": "15 Oct 1990 12:00 UTC (after the September end, before an October end)"
+          },
+          "inputs": {
+            "utc": "1990-10-15T12:00:00Z"
+          }
+        },
+        {
+          "id": "1995-september-vor",
+          "name": {
+            "de": "24.09.1995 00:59:59 UTC (letzte Sekunde Sommerzeit 1995)",
+            "en": "24 Sep 1995 00:59:59 UTC (last second of summer time 1995)"
+          },
+          "inputs": {
+            "utc": "1995-09-24T00:59:59Z"
+          }
+        },
+        {
+          "id": "1995-september-nach",
+          "name": {
+            "de": "24.09.1995 01:00:00 UTC (erste Sekunde Winterzeit 1995)",
+            "en": "24 Sep 1995 01:00:00 UTC (first second of winter time 1995)"
+          },
+          "inputs": {
+            "utc": "1995-09-24T01:00:00Z"
+          }
+        },
+        {
+          "id": "1990-09-23-ortszeit",
+          "name": {
+            "de": "Datum 23.09.1990, Uhrzeit 02:30 (gewöhnlicher Sommersonntag)",
+            "en": "Date 23 Sep 1990, time 02:30 (ordinary summer Sunday)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "19900923",
+              "time": "023000"
+            }
+          }
+        },
+        {
+          "id": "1990-09-30-ortszeit",
+          "name": {
+            "de": "Datum 30.09.1990, Uhrzeit 02:30 (doppelte Stunde von 1990)",
+            "en": "Date 30 Sep 1990, time 02:30 (repeated hour of 1990)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "19900930",
+              "time": "023000"
+            }
+          }
+        },
+        {
+          "id": "1990-09-30-ortszeit-leer",
+          "name": {
+            "de": "Datum 30.09.1990, Uhrzeit 02:30, Kennzeichen ‚ ‘ (leer)",
+            "en": "Date 30 Sep 1990, time 02:30, flag ‘ ’ (blank)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "19900930",
+              "time": "023000",
+              "dst": " "
+            }
+          }
+        },
+        {
+          "id": "1996-maerz-vor",
+          "name": {
+            "de": "31.03.1996 00:59:59 UTC (01:59:59 MEZ)",
+            "en": "31 Mar 1996 00:59:59 UTC (01:59:59 CET)"
+          },
+          "inputs": {
+            "local": "1996-03-31T01:59:59+01:00",
+            "utc": "1996-03-31T00:59:59Z"
+          }
+        },
+        {
+          "id": "1996-maerz-nach",
+          "name": {
+            "de": "31.03.1996 01:00:00 UTC (03:00:00 MESZ)",
+            "en": "31 Mar 1996 01:00:00 UTC (03:00:00 CEST)"
+          },
+          "inputs": {
+            "local": "1996-03-31T03:00:00+02:00",
+            "utc": "1996-03-31T01:00:00Z"
+          }
+        },
+        {
+          "id": "1996-oktober-vor",
+          "name": {
+            "de": "27.10.1996 00:59:59 UTC (02:59:59 MESZ, erstes Ende im Oktober)",
+            "en": "27 Oct 1996 00:59:59 UTC (02:59:59 CEST, first October end)"
+          },
+          "inputs": {
+            "local": "1996-10-27T02:59:59+02:00",
+            "utc": "1996-10-27T00:59:59Z"
+          }
+        },
+        {
+          "id": "1996-oktober-nach",
+          "name": {
+            "de": "27.10.1996 01:00:00 UTC (02:00:00 MEZ)",
+            "en": "27 Oct 1996 01:00:00 UTC (02:00:00 CET)"
+          },
+          "inputs": {
+            "local": "1996-10-27T02:00:00+01:00",
+            "utc": "1996-10-27T01:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "initial",
+      "name": {
+        "de": "Initialwerte",
+        "en": "Initial values"
+      },
+      "explanation": {
+        "de": "In ABAP sind leere Felder nicht „nichts“, sondern Zeitstempel 0, Datum 00000000, ein initialer UTCLONG oder eine leere Zone. Der Fall prüft, ob eine API solche Werte ablehnt, durchreicht oder in ein scheinbar gültiges Ergebnis umrechnet, auch wenn nur das Datum initial ist und die Uhrzeit nicht, oder wenn die Zone UTC ist und es nichts umzurechnen gibt. Die leere Zone wird auf den Zeitpunkt des Wintertags angewandt.",
+        "en": "In ABAP an empty field is not “nothing” but a time stamp of 0, a date of 00000000, an initial UTCLONG or a blank time zone. The case tests whether an API rejects such values, passes them through, or turns them into a plausible-looking result, also when only the date is initial and the time is not, or when the zone is UTC and there is nothing to convert. The blank zone is applied to the winter-day instant."
+      },
+      "kind": "eingabe",
+      "variants": [
+        {
+          "id": "ts-0",
+          "name": {
+            "de": "Zeitstempel 0",
+            "en": "Time stamp 0"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "0"
+            }
+          }
+        },
+        {
+          "id": "datum-0",
+          "name": {
+            "de": "Datum 00000000, Uhrzeit 000000",
+            "en": "Date 00000000, time 000000"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00000000",
+              "time": "000000"
+            }
+          }
+        },
+        {
+          "id": "zone-leer",
+          "name": {
+            "de": "Leere Zone",
+            "en": "Blank time zone"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": ""
+            }
+          }
+        },
+        {
+          "id": "datum-0-mittag",
+          "name": {
+            "de": "Datum 00000000, Uhrzeit 120000",
+            "en": "Date 00000000, time 120000"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00000000",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "datum-0-utc",
+          "name": {
+            "de": "Datum 00000000, Uhrzeit 000000, Zone ‚UTC‘",
+            "en": "Date 00000000, time 000000, zone ‘UTC’"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00000000",
+              "time": "000000",
+              "tz": "UTC"
+            }
+          }
+        },
+        {
+          "id": "utclong-initial",
+          "name": {
+            "de": "Initialer UTCLONG",
+            "en": "Initial UTCLONG"
+          },
+          "inputs": {
+            "raw": {
+              "utclong": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ungueltig",
+      "name": {
+        "de": "Ungültige Eingaben",
+        "en": "Invalid inputs"
+      },
+      "explanation": {
+        "de": "Datums-, Zeit- und Zeitstempelfelder in ABAP können Werte enthalten, die keine gültigen Datums- oder Uhrzeitangaben sind, etwa den 30. Februar, den 29. Februar eines Nicht-Schaltjahres, Monat 13, Tag 0, Buchstaben, 24:00:00, Minute 60 oder Sekunde 60. SAP-Zeitstempel kennen keine Schaltsekunden; eine Schaltsekunde wird in UTC als 23:59:60 geschrieben (in Deutschland wäre das 00:59:60 Ortszeit). Der Fall prüft, ob eine API solche Eingaben erkennt oder stillschweigend umrechnet, und wie sie Sekunde 60 behandelt, mitten am Tag und als Schaltsekunde.",
+        "en": "ABAP date, time and time stamp fields can hold values that are not valid dates or times, such as 30 February, 29 February of a non-leap year, month 13, day 0, letters, 24:00:00, minute 60 or second 60. SAP time stamps have no leap seconds; a leap second is written as 23:59:60 in UTC (in Germany it would be 00:59:60 local time). The case tests whether an API detects such input or silently converts it, and how it treats second 60, in the middle of the day and as a leap second."
+      },
+      "kind": "eingabe",
+      "variants": [
+        {
+          "id": "30-februar",
+          "name": {
+            "de": "Datum 30.02.2026",
+            "en": "Date 30 Feb 2026"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260230",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "24-uhr",
+          "name": {
+            "de": "Uhrzeit 24:00:00",
+            "en": "Time 24:00:00"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260115",
+              "time": "240000"
+            }
+          }
+        },
+        {
+          "id": "ts-30-februar",
+          "name": {
+            "de": "Zeitstempel mit 30.02.2026",
+            "en": "Time stamp with 30 Feb 2026"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "20260230120000"
+            }
+          }
+        },
+        {
+          "id": "ts-minus-1",
+          "name": {
+            "de": "Zeitstempel −1",
+            "en": "Time stamp −1"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "-1"
+            }
+          }
+        },
+        {
+          "id": "ts-15-stellen",
+          "name": {
+            "de": "Zeitstempel mit 15 Stellen",
+            "en": "Time stamp with 15 digits"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "202601151200000"
+            }
+          }
+        },
+        {
+          "id": "29-februar-2026",
+          "name": {
+            "de": "Datum 29.02.2026 (kein Schaltjahr)",
+            "en": "Date 29 Feb 2026 (not a leap year)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260229",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "29-februar-2100",
+          "name": {
+            "de": "Datum 29.02.2100 (kein Schaltjahr nach der 100-Jahre-Regel)",
+            "en": "Date 29 Feb 2100 (not a leap year by the 100-year rule)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "21000229",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "31-februar",
+          "name": {
+            "de": "Datum 31.02.2026",
+            "en": "Date 31 Feb 2026"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260231",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "monat-13",
+          "name": {
+            "de": "Datum mit Monat 13",
+            "en": "Date with month 13"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20261301",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "tag-0",
+          "name": {
+            "de": "Datum mit Tag 0",
+            "en": "Date with day 0"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260100",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "datum-buchstaben",
+          "name": {
+            "de": "Datum mit Buchstaben ‚2026AB15‘",
+            "en": "Date with letters ‘2026AB15’"
+          },
+          "inputs": {
+            "raw": {
+              "date": "2026AB15",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "25-uhr",
+          "name": {
+            "de": "Uhrzeit 25:00:00",
+            "en": "Time 25:00:00"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260115",
+              "time": "250000"
+            }
+          }
+        },
+        {
+          "id": "minute-60",
+          "name": {
+            "de": "Uhrzeit 12:60:00 (Minute 60)",
+            "en": "Time 12:60:00 (minute 60)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260115",
+              "time": "126000"
+            }
+          }
+        },
+        {
+          "id": "sekunde-60",
+          "name": {
+            "de": "Uhrzeit 12:00:60 (Sekunde 60)",
+            "en": "Time 12:00:60 (second 60)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260115",
+              "time": "120060"
+            }
+          }
+        },
+        {
+          "id": "schaltsekunde",
+          "name": {
+            "de": "Schaltsekunde 23:59:60",
+            "en": "Leap second 23:59:60"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20261231",
+              "time": "235960"
+            }
+          }
+        },
+        {
+          "id": "ts-15-stellen-ohne-null",
+          "name": {
+            "de": "Zeitstempel mit 15 Stellen ohne Nullen",
+            "en": "Time stamp with 15 digits, none of them zero"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "123456789012345"
+            }
+          }
+        },
+        {
+          "id": "monat-0",
+          "name": {
+            "de": "Datum ‚20260015‘ (Monat 0)",
+            "en": "Date ‘20260015’ (month 0)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260015",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "monat-und-tag-0",
+          "name": {
+            "de": "Datum ‚20260000‘ (Monat und Tag 0)",
+            "en": "Date ‘20260000’ (month and day 0)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260000",
+              "time": "120000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zone",
+      "name": {
+        "de": "Zonenangabe",
+        "en": "Time zone argument"
+      },
+      "explanation": {
+        "de": "Zeitzonen sind in SAP Kürzel aus einer Tabelle, daher können Groß- und Kleinschreibung, Leerzeichen und der Datentyp der Variablen eine Rolle spielen, und Schreibweisen wie „MEZ“, „Europe/Berlin“ oder „UTC+1“ gibt es dort vielleicht gar nicht. Der Fall prüft, wie eine API mit anders geschriebenen Zonen umgeht; jede Variante rechnet dazu den Zeitpunkt des Wintertags (15.01.2026 12:00 MEZ / 11:00 UTC) um.",
+        "en": "In SAP, time zones are codes looked up in a table, so case, blanks and the data type of the variable may all matter, and spellings such as “MEZ”, “Europe/Berlin” or “UTC+1” may not exist there at all. The case tests how an API handles differently written zones; each variant converts the winter-day instant (15 Jan 2026 12:00 CET / 11:00 UTC)."
+      },
+      "kind": "eingabe",
+      "variants": [
+        {
+          "id": "klein",
+          "name": {
+            "de": "‚cet‘ in Kleinbuchstaben",
+            "en": "‘cet’ in lowercase"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "cet"
+            }
+          }
+        },
+        {
+          "id": "fuehrendes-leerzeichen",
+          "name": {
+            "de": "‚ CET‘ mit führendem Leerzeichen",
+            "en": "‘ CET’ with a leading blank"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": " CET"
+            }
+          }
+        },
+        {
+          "id": "nachfolgende-leerzeichen",
+          "name": {
+            "de": "‚CET   ‘ mit nachfolgenden Leerzeichen",
+            "en": "‘CET   ’ with trailing blanks"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "CET   "
+            }
+          }
+        },
+        {
+          "id": "unbekannt",
+          "name": {
+            "de": "Unbekannte Zone ‚XYZ‘",
+            "en": "Unknown zone ‘XYZ’"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "XYZ"
+            }
+          }
+        },
+        {
+          "id": "utc-zone",
+          "name": {
+            "de": "Zone ‚UTC‘",
+            "en": "Zone ‘UTC’"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "UTC"
+            }
+          }
+        },
+        {
+          "id": "als-string",
+          "name": {
+            "de": "Zone als Variable vom Typ string",
+            "en": "Zone in a variable of type string"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "CET",
+              "tz_type": "string"
+            }
+          }
+        },
+        {
+          "id": "als-tznzone",
+          "name": {
+            "de": "Zone als Variable vom Typ tznzone",
+            "en": "Zone in a variable of type tznzone"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "CET",
+              "tz_type": "tznzone"
+            }
+          }
+        },
+        {
+          "id": "mez",
+          "name": {
+            "de": "Deutsches Kürzel ‚MEZ‘",
+            "en": "German abbreviation ‘MEZ’"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "MEZ"
+            }
+          }
+        },
+        {
+          "id": "mesz",
+          "name": {
+            "de": "Deutsches Kürzel ‚MESZ‘",
+            "en": "German abbreviation ‘MESZ’"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "MESZ"
+            }
+          }
+        },
+        {
+          "id": "europe-berlin",
+          "name": {
+            "de": "IANA-Name ‚Europe/Berlin‘",
+            "en": "IANA name ‘Europe/Berlin’"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "Europe/Berlin"
+            }
+          }
+        },
+        {
+          "id": "gmt",
+          "name": {
+            "de": "Zone ‚GMT‘",
+            "en": "Zone ‘GMT’"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "GMT"
+            }
+          }
+        },
+        {
+          "id": "utc-plus-1",
+          "name": {
+            "de": "Zone ‚UTC+1‘",
+            "en": "Zone ‘UTC+1’"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "tz": "UTC+1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rand",
+      "name": {
+        "de": "Kalenderränder",
+        "en": "Calendar edges"
+      },
+      "explanation": {
+        "de": "Datumsfelder reichen vom 01.01.0001 bis zum 31.12.9999, UTCLONG von 0001-01-01 00:00:00 bis 9999-12-31 23:59:59.9999999; 31.12.9999 23:59:59 ist der „offene Endtermin“ in IS-U (SAP for Utilities). Der Fall prüft, was eine API tut, wenn das Ergebnis den Wertebereich verlässt, etwa bei 01.01.0001 kurz nach Mitternacht Ortszeit (UTC liegt dann vor dem Jahr 1) oder ab 31.12.9999 23:00:00 UTC (die Ortszeit liegt dann im Jahr 10000), und was sie mit den größten und kleinsten UTCLONG-Werten macht. Außerdem prüft er die Tage vom 5. bis 14. Oktober 1582, die bei der Kalenderreform 1582 übersprungen wurden, und einen Tag im Jahr 1500 vor der Reform, als reine Datumswerte und als Zeitstempel. Dazu prüft er das Jahr 0 (‚00000101‘, ‚00000115‘, ‚00001231‘), das außerhalb des Datumsbereichs 0001–9999 liegt, ‚99991231‘ als Ortszeit-Eingabe und die Zeitstempel-Grenzen ‚00010101000000‘ und ‚99991231235959‘.",
+        "en": "Date fields range from 1 January 0001 to 31 December 9999, UTCLONG from 0001-01-01 00:00:00 to 9999-12-31 23:59:59.9999999; 31 December 9999 23:59:59 is the “open end date” in IS-U (SAP for Utilities). The case tests what an API does when the result leaves that range, for instance for 1 January 0001 just after midnight local time (UTC is then before year 1) or from 31 December 9999 23:00:00 UTC on (local time is then in year 10000), and what it does with the largest and smallest UTCLONG values. It also tests the days from 5 to 14 October 1582, which were skipped in the 1582 calendar reform, and a day in 1500 before the reform, as plain date values and as time stamps. It further tests year 0 (‘00000101’, ‘00000115’, ‘00001231’), which lies outside the date range 0001–9999, ‘99991231’ as a local-time input, and the time stamp limits ‘00010101000000’ and ‘99991231235959’."
+      },
+      "kind": "eingabe",
+      "variants": [
+        {
+          "id": "jahr-1-ortszeit",
+          "name": {
+            "de": "01.01.0001 00:00:00 Ortszeit (UTC liegt vor dem Jahr 1)",
+            "en": "1 Jan 0001 00:00:00 local time (UTC is before year 1)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00010101",
+              "time": "000000"
+            }
+          }
+        },
+        {
+          "id": "jahr-1-utc",
+          "name": {
+            "de": "01.01.0001 00:00:00 UTC",
+            "en": "1 Jan 0001 00:00:00 UTC"
+          },
+          "inputs": {
+            "utc": "0001-01-01T00:00:00Z"
+          }
+        },
+        {
+          "id": "jahr-9999-ortszeit",
+          "name": {
+            "de": "31.12.9999 23:59:59 MEZ",
+            "en": "31 Dec 9999 23:59:59 CET"
+          },
+          "inputs": {
+            "local": "9999-12-31T23:59:59+01:00",
+            "utc": "9999-12-31T22:59:59Z"
+          }
+        },
+        {
+          "id": "jahr-9999-utc",
+          "name": {
+            "de": "31.12.9999 23:59:59 UTC (Ortszeit im Jahr 10000)",
+            "en": "31 Dec 9999 23:59:59 UTC (local time in year 10000)"
+          },
+          "inputs": {
+            "utc": "9999-12-31T23:59:59Z"
+          }
+        },
+        {
+          "id": "1582-10-04",
+          "name": {
+            "de": "04.10.1582 (Tag vor der Lücke)",
+            "en": "4 Oct 1582 (day before the gap)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "15821004",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "1582-10-05",
+          "name": {
+            "de": "05.10.1582 (erster übersprungener Tag)",
+            "en": "5 Oct 1582 (first skipped day)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "15821005",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "1582-10-10",
+          "name": {
+            "de": "10.10.1582 (übersprungener Tag mitten in der Lücke)",
+            "en": "10 Oct 1582 (skipped day in the middle of the gap)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "15821010",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "1582-10-14",
+          "name": {
+            "de": "14.10.1582 (letzter übersprungener Tag)",
+            "en": "14 Oct 1582 (last skipped day)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "15821014",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "1582-10-15",
+          "name": {
+            "de": "15.10.1582 (Tag nach der Lücke)",
+            "en": "15 Oct 1582 (day after the gap)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "15821015",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "jahr-1-mittag-utc",
+          "name": {
+            "de": "01.01.0001 12:00:00 UTC",
+            "en": "1 Jan 0001 12:00:00 UTC"
+          },
+          "inputs": {
+            "utc": "0001-01-01T12:00:00Z"
+          }
+        },
+        {
+          "id": "jahr-1-ortszeit-0030",
+          "name": {
+            "de": "01.01.0001 00:30:00 Ortszeit (UTC liegt vor dem Jahr 1)",
+            "en": "1 Jan 0001 00:30:00 local time (UTC is before year 1)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00010101",
+              "time": "003000"
+            }
+          }
+        },
+        {
+          "id": "jahr-9999-2230",
+          "name": {
+            "de": "31.12.9999 22:30:00 UTC (23:30 MEZ)",
+            "en": "31 Dec 9999 22:30:00 UTC (23:30 CET)"
+          },
+          "inputs": {
+            "local": "9999-12-31T23:30:00+01:00",
+            "utc": "9999-12-31T22:30:00Z"
+          }
+        },
+        {
+          "id": "jahr-9999-2300-utc",
+          "name": {
+            "de": "31.12.9999 23:00:00 UTC (Ortszeit 01.01.10000 00:00)",
+            "en": "31 Dec 9999 23:00:00 UTC (local time 1 Jan 10000 00:00)"
+          },
+          "inputs": {
+            "utc": "9999-12-31T23:00:00Z"
+          }
+        },
+        {
+          "id": "jahr-9999-2330-utc",
+          "name": {
+            "de": "31.12.9999 23:30:00 UTC (Ortszeit im Jahr 10000)",
+            "en": "31 Dec 9999 23:30:00 UTC (local time in year 10000)"
+          },
+          "inputs": {
+            "utc": "9999-12-31T23:30:00Z"
+          }
+        },
+        {
+          "id": "utclong-max",
+          "name": {
+            "de": "Größter UTCLONG 9999-12-31 23:59:59.9999999",
+            "en": "Largest UTCLONG 9999-12-31 23:59:59.9999999"
+          },
+          "inputs": {
+            "raw": {
+              "utclong": "9999-12-31 23:59:59.9999999"
+            }
+          }
+        },
+        {
+          "id": "utclong-min",
+          "name": {
+            "de": "Kleinster UTCLONG 0001-01-01 00:00:00",
+            "en": "Smallest UTCLONG 0001-01-01 00:00:00"
+          },
+          "inputs": {
+            "raw": {
+              "utclong": "0001-01-01 00:00:00"
+            }
+          }
+        },
+        {
+          "id": "1500-06-30",
+          "name": {
+            "de": "Datum 30.06.1500, Uhrzeit 12:00 (vor der Kalenderreform)",
+            "en": "Date 30 Jun 1500, time 12:00 (before the calendar reform)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "15000630",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "ts-1500-06-30",
+          "name": {
+            "de": "Zeitstempel 30.06.1500 12:00:00 UTC (vor der Kalenderreform)",
+            "en": "Time stamp 30 Jun 1500 12:00:00 UTC (before the calendar reform)"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "15000630120000"
+            }
+          }
+        },
+        {
+          "id": "ts-1582-10-10",
+          "name": {
+            "de": "Zeitstempel 10.10.1582 12:00:00 UTC (übersprungener Tag)",
+            "en": "Time stamp 10 Oct 1582 12:00:00 UTC (skipped day)"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "15821010120000"
+            }
+          }
+        },
+        {
+          "id": "jahr-0-datum",
+          "name": {
+            "de": "Datum ‚00000101‘ (Jahr 0, 1. Januar)",
+            "en": "Date ‘00000101’ (year 0, 1 January)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00000101",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "jahr-0-silvester",
+          "name": {
+            "de": "Datum ‚00001231‘ (Jahr 0, 31. Dezember)",
+            "en": "Date ‘00001231’ (year 0, 31 December)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00001231",
+              "time": "235959"
+            }
+          }
+        },
+        {
+          "id": "jahr-0-sonst-gueltig",
+          "name": {
+            "de": "Datum ‚00000115‘ (nur das Jahr ist 0)",
+            "en": "Date ‘00000115’ (only the year is 0)"
+          },
+          "inputs": {
+            "raw": {
+              "date": "00000115",
+              "time": "120000"
+            }
+          }
+        },
+        {
+          "id": "jahr-9999-datum-2359",
+          "name": {
+            "de": "Datum ‚99991231‘ 23:59:59 als Ortszeit",
+            "en": "Date ‘99991231’ 23:59:59 as local time"
+          },
+          "inputs": {
+            "raw": {
+              "date": "99991231",
+              "time": "235959"
+            }
+          }
+        },
+        {
+          "id": "jahr-9999-datum-2300",
+          "name": {
+            "de": "Datum ‚99991231‘ 23:00:00 als Ortszeit",
+            "en": "Date ‘99991231’ 23:00:00 as local time"
+          },
+          "inputs": {
+            "raw": {
+              "date": "99991231",
+              "time": "230000"
+            }
+          }
+        },
+        {
+          "id": "ts-max",
+          "name": {
+            "de": "Zeitstempel ‚99991231235959‘ (größter Wert)",
+            "en": "Time stamp ‘99991231235959’ (largest value)"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "99991231235959"
+            }
+          }
+        },
+        {
+          "id": "ts-min",
+          "name": {
+            "de": "Zeitstempel ‚00010101000000‘ (kleinster gültiger Wert)",
+            "en": "Time stamp ‘00010101000000’ (smallest valid value)"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "00010101000000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "daylight",
+      "name": {
+        "de": "Mit DAYLIGHT SAVING TIME (wo die API das kennt)",
+        "en": "With DAYLIGHT SAVING TIME (where the API supports it)"
+      },
+      "explanation": {
+        "de": "Manche APIs nehmen neben Datum und Uhrzeit ein Kennzeichen „X“ oder „ “ dafür, ob Sommerzeit gilt; in der doppelten Stunde am 25.10.2026 soll es die Lesart von 02:30 auswählen. Der Fall prüft, was jede API mit dem Kennzeichen macht: in der doppelten Stunde und an ihren Rändern, in der fehlenden Stunde am 29.03.2026, an gewöhnlichen Tagen passend und unpassend gesetzt, mit dem ungültigen Wert „Y“ und zusammen mit der leeren Zone, der Zone UTC (ohne Sommerzeit) und der unbekannten Zone „XYZ“ (am 15.07.2026, 14:00 MESZ / 12:00 UTC).",
+        "en": "Some APIs take a flag “X” or “ ” next to date and time saying whether summer time applies; in the repeated hour on 25 October 2026 it is meant to select the reading of 02:30. The case tests what each API does with the flag: in the repeated hour and at its edges, in the missing hour on 29 March 2026, on ordinary days set matching and mismatching, with the invalid value “Y”, and together with the blank zone, the zone UTC (which has no summer time) and the unknown zone “XYZ” (on 15 July 2026, 14:00 CEST / 12:00 UTC)."
+      },
+      "kind": "eingabe",
+      "variants": [
+        {
+          "id": "doppelt-x",
+          "name": {
+            "de": "25.10.2026 02:30, Kennzeichen ‚X‘",
+            "en": "25 Oct 2026 02:30, flag ‘X’"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:30:00",
+            "raw": {
+              "dst": "X"
+            }
+          }
+        },
+        {
+          "id": "doppelt-leer",
+          "name": {
+            "de": "25.10.2026 02:30, Kennzeichen ‚ ‘ (leer)",
+            "en": "25 Oct 2026 02:30, flag ‘ ’ (blank)"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:30:00",
+            "raw": {
+              "dst": " "
+            }
+          }
+        },
+        {
+          "id": "doppelt-ungueltig",
+          "name": {
+            "de": "25.10.2026 02:30, ungültiges Kennzeichen ‚Y‘",
+            "en": "25 Oct 2026 02:30, invalid flag ‘Y’"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:30:00",
+            "raw": {
+              "dst": "Y"
+            }
+          }
+        },
+        {
+          "id": "winter-leer",
+          "name": {
+            "de": "Wintertag, Kennzeichen ‚ ‘ (passend)",
+            "en": "Winter day, flag ‘ ’ (matching)"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "dst": " "
+            }
+          }
+        },
+        {
+          "id": "winter-x",
+          "name": {
+            "de": "Wintertag, Kennzeichen ‚X‘ (unpassend)",
+            "en": "Winter day, flag ‘X’ (mismatching)"
+          },
+          "inputs": {
+            "local": "2026-01-15T12:00:00+01:00",
+            "utc": "2026-01-15T11:00:00Z",
+            "raw": {
+              "dst": "X"
+            }
+          }
+        },
+        {
+          "id": "sommer-x",
+          "name": {
+            "de": "Sommertag, Kennzeichen ‚X‘ (passend)",
+            "en": "Summer day, flag ‘X’ (matching)"
+          },
+          "inputs": {
+            "local": "2026-07-15T12:00:00+02:00",
+            "utc": "2026-07-15T10:00:00Z",
+            "raw": {
+              "dst": "X"
+            }
+          }
+        },
+        {
+          "id": "sommer-leer",
+          "name": {
+            "de": "Sommertag, Kennzeichen ‚ ‘ (unpassend)",
+            "en": "Summer day, flag ‘ ’ (mismatching)"
+          },
+          "inputs": {
+            "local": "2026-07-15T12:00:00+02:00",
+            "utc": "2026-07-15T10:00:00Z",
+            "raw": {
+              "dst": " "
+            }
+          }
+        },
+        {
+          "id": "doppelt-0200-leer",
+          "name": {
+            "de": "25.10.2026 02:00:00, Kennzeichen ‚ ‘ (leer)",
+            "en": "25 Oct 2026 02:00:00, flag ‘ ’ (blank)"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:00:00",
+            "raw": {
+              "dst": " "
+            }
+          }
+        },
+        {
+          "id": "doppelt-0259-leer",
+          "name": {
+            "de": "25.10.2026 02:59:59, Kennzeichen ‚ ‘ (leer)",
+            "en": "25 Oct 2026 02:59:59, flag ‘ ’ (blank)"
+          },
+          "inputs": {
+            "local": "2026-10-25T02:59:59",
+            "raw": {
+              "dst": " "
+            }
+          }
+        },
+        {
+          "id": "nach-doppelt-0300-x",
+          "name": {
+            "de": "25.10.2026 03:00:00 MEZ, Kennzeichen ‚X‘ (unpassend)",
+            "en": "25 Oct 2026 03:00:00 CET, flag ‘X’ (mismatching)"
+          },
+          "inputs": {
+            "local": "2026-10-25T03:00:00+01:00",
+            "utc": "2026-10-25T02:00:00Z",
+            "raw": {
+              "dst": "X"
+            }
+          }
+        },
+        {
+          "id": "luecke-x",
+          "name": {
+            "de": "29.03.2026 02:30 (gibt es nicht), Kennzeichen ‚X‘",
+            "en": "29 Mar 2026 02:30 (does not exist), flag ‘X’"
+          },
+          "inputs": {
+            "local": "2026-03-29T02:30:00",
+            "raw": {
+              "dst": "X"
+            }
+          }
+        },
+        {
+          "id": "luecke-leer",
+          "name": {
+            "de": "29.03.2026 02:30 (gibt es nicht), Kennzeichen ‚ ‘ (leer)",
+            "en": "29 Mar 2026 02:30 (does not exist), flag ‘ ’ (blank)"
+          },
+          "inputs": {
+            "local": "2026-03-29T02:30:00",
+            "raw": {
+              "dst": " "
+            }
+          }
+        },
+        {
+          "id": "x-zone-leer",
+          "name": {
+            "de": "Sommertag, Kennzeichen ‚X‘, leere Zone",
+            "en": "Summer day, flag ‘X’, blank zone"
+          },
+          "inputs": {
+            "local": "2026-07-15T14:00:00+02:00",
+            "utc": "2026-07-15T12:00:00Z",
+            "raw": {
+              "dst": "X",
+              "tz": ""
+            }
+          }
+        },
+        {
+          "id": "x-zone-utc",
+          "name": {
+            "de": "Sommertag, Kennzeichen ‚X‘, Zone ‚UTC‘",
+            "en": "Summer day, flag ‘X’, zone ‘UTC’"
+          },
+          "inputs": {
+            "local": "2026-07-15T14:00:00+02:00",
+            "utc": "2026-07-15T12:00:00Z",
+            "raw": {
+              "dst": "X",
+              "tz": "UTC"
+            }
+          }
+        },
+        {
+          "id": "x-zone-xyz",
+          "name": {
+            "de": "Sommertag, Kennzeichen ‚X‘, Zone ‚XYZ‘",
+            "en": "Summer day, flag ‘X’, zone ‘XYZ’"
+          },
+          "inputs": {
+            "local": "2026-07-15T14:00:00+02:00",
+            "utc": "2026-07-15T12:00:00Z",
+            "raw": {
+              "dst": "X",
+              "tz": "XYZ"
+            }
+          }
+        },
+        {
+          "id": "y-zone-leer",
+          "name": {
+            "de": "Sommertag, ungültiges Kennzeichen ‚Y‘, leere Zone",
+            "en": "Summer day, invalid flag ‘Y’, blank zone"
+          },
+          "inputs": {
+            "local": "2026-07-15T14:00:00+02:00",
+            "utc": "2026-07-15T12:00:00Z",
+            "raw": {
+              "dst": "Y",
+              "tz": ""
+            }
+          }
+        },
+        {
+          "id": "y-zone-utc",
+          "name": {
+            "de": "Sommertag, ungültiges Kennzeichen ‚Y‘, Zone ‚UTC‘",
+            "en": "Summer day, invalid flag ‘Y’, zone ‘UTC’"
+          },
+          "inputs": {
+            "local": "2026-07-15T14:00:00+02:00",
+            "utc": "2026-07-15T12:00:00Z",
+            "raw": {
+              "dst": "Y",
+              "tz": "UTC"
+            }
+          }
+        },
+        {
+          "id": "y-zone-xyz",
+          "name": {
+            "de": "Sommertag, ungültiges Kennzeichen ‚Y‘, Zone ‚XYZ‘",
+            "en": "Summer day, invalid flag ‘Y’, zone ‘XYZ’"
+          },
+          "inputs": {
+            "local": "2026-07-15T14:00:00+02:00",
+            "utc": "2026-07-15T12:00:00Z",
+            "raw": {
+              "dst": "Y",
+              "tz": "XYZ"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitternacht",
+      "name": {
+        "de": "Mitternacht Ortszeit",
+        "en": "Local midnight"
+      },
+      "explanation": {
+        "de": "Der erste (00:00:00) und der letzte (23:59:59) Augenblick eines Tages in deutscher Ortszeit, im Winter am 15.01.2026 und im Sommer am 15.07.2026; in UTC liegt Mitternacht jeweils noch am Vortag. Der Fall prüft, ob eine API an der Tagesgrenze das Datum richtig zuordnet und ob sie 00:00:00 als Beginn des Tages behandelt, nicht als Ende des Vortags oder als leere Uhrzeit.",
+        "en": "The first (00:00:00) and the last (23:59:59) moment of a day in German local time, in winter on 15 January 2026 and in summer on 15 July 2026; in UTC, midnight still falls on the previous day. The case tests whether an API assigns the date correctly at the day boundary and whether it treats 00:00:00 as the start of the day, not as the end of the previous day or as a blank time."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "winter-0000",
+          "name": {
+            "de": "15.01.2026 00:00:00 MEZ",
+            "en": "15 Jan 2026 00:00:00 CET"
+          },
+          "inputs": {
+            "local": "2026-01-15T00:00:00+01:00",
+            "utc": "2026-01-14T23:00:00Z"
+          }
+        },
+        {
+          "id": "winter-2359",
+          "name": {
+            "de": "15.01.2026 23:59:59 MEZ",
+            "en": "15 Jan 2026 23:59:59 CET"
+          },
+          "inputs": {
+            "local": "2026-01-15T23:59:59+01:00",
+            "utc": "2026-01-15T22:59:59Z"
+          }
+        },
+        {
+          "id": "sommer-0000",
+          "name": {
+            "de": "15.07.2026 00:00:00 MESZ",
+            "en": "15 Jul 2026 00:00:00 CEST"
+          },
+          "inputs": {
+            "local": "2026-07-15T00:00:00+02:00",
+            "utc": "2026-07-14T22:00:00Z"
+          }
+        },
+        {
+          "id": "sommer-2359",
+          "name": {
+            "de": "15.07.2026 23:59:59 MESZ",
+            "en": "15 Jul 2026 23:59:59 CEST"
+          },
+          "inputs": {
+            "local": "2026-07-15T23:59:59+02:00",
+            "utc": "2026-07-15T21:59:59Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zukunft",
+      "name": {
+        "de": "Ferne Zukunft",
+        "en": "Distant future"
+      },
+      "explanation": {
+        "de": "Zeitpunkte weit nach heute: eine Sekunde nach der Grenze vorzeichenbehafteter 32-Bit-Sekundenzähler (19.01.2038 03:14:08 UTC), die beiden Umschaltmomente des Jahres 2099 und ein Sommertag im Jahr 2100. Der Fall prüft, ob eine API Zeitzonenregeln nur für einen begrenzten Zeitraum kennt, an der 32-Bit-Grenze überläuft oder für ferne Jahre auf eine feste Abweichung zurückfällt.",
+        "en": "Instants far beyond today: one second after the limit of signed 32-bit second counters (19 January 2038 03:14:08 UTC), the two switching moments of 2099 and a summer day in 2100. The case tests whether an API knows time zone rules only for a limited period, overflows at the 32-bit limit, or falls back to a fixed offset for distant years."
+      },
+      "kind": "zeitpunkt",
+      "variants": [
+        {
+          "id": "2038-grenze",
+          "name": {
+            "de": "19.01.2038 03:14:08 UTC (nach der 32-Bit-Grenze)",
+            "en": "19 Jan 2038 03:14:08 UTC (past the 32-bit limit)"
+          },
+          "inputs": {
+            "local": "2038-01-19T04:14:08+01:00",
+            "utc": "2038-01-19T03:14:08Z"
+          }
+        },
+        {
+          "id": "2099-maerz-vor",
+          "name": {
+            "de": "29.03.2099 00:59:59 UTC (letzte Sekunde Winterzeit)",
+            "en": "29 Mar 2099 00:59:59 UTC (last second of winter time)"
+          },
+          "inputs": {
+            "local": "2099-03-29T01:59:59+01:00",
+            "utc": "2099-03-29T00:59:59Z"
+          }
+        },
+        {
+          "id": "2099-maerz-nach",
+          "name": {
+            "de": "29.03.2099 01:00:00 UTC (erste Sekunde Sommerzeit)",
+            "en": "29 Mar 2099 01:00:00 UTC (first second of summer time)"
+          },
+          "inputs": {
+            "local": "2099-03-29T03:00:00+02:00",
+            "utc": "2099-03-29T01:00:00Z"
+          }
+        },
+        {
+          "id": "2099-oktober-vor",
+          "name": {
+            "de": "25.10.2099 00:59:59 UTC (letzte Sekunde Sommerzeit)",
+            "en": "25 Oct 2099 00:59:59 UTC (last second of summer time)"
+          },
+          "inputs": {
+            "local": "2099-10-25T02:59:59+02:00",
+            "utc": "2099-10-25T00:59:59Z"
+          }
+        },
+        {
+          "id": "2099-oktober-nach",
+          "name": {
+            "de": "25.10.2099 01:00:00 UTC (erste Sekunde Winterzeit)",
+            "en": "25 Oct 2099 01:00:00 UTC (first second of winter time)"
+          },
+          "inputs": {
+            "local": "2099-10-25T02:00:00+01:00",
+            "utc": "2099-10-25T01:00:00Z"
+          }
+        },
+        {
+          "id": "2100-sommer",
+          "name": {
+            "de": "15.07.2100 12:00 UTC (Sommertag)",
+            "en": "15 Jul 2100 12:00 UTC (summer day)"
+          },
+          "inputs": {
+            "local": "2100-07-15T14:00:00+02:00",
+            "utc": "2100-07-15T12:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vorrang",
+      "name": {
+        "de": "Welcher Fehler gewinnt",
+        "en": "Which error wins"
+      },
+      "explanation": {
+        "de": "Eingaben mit zwei Fehlern zugleich: ein ungültiges oder initiales Datum, ein ungültiger oder initialer Zeitstempel oder ein initialer UTCLONG, jeweils zusammen mit der unbekannten Zone „XYZ“ oder der leeren Zone, sowie ein ungültiges Datum mit dem ungültigen Kennzeichen „Y“. Der Fall prüft, welchen der beiden Fehler eine API meldet, ob sie überhaupt einen meldet und ob die leere Zone dabei als Fehler oder als UTC gilt.",
+        "en": "Inputs with two errors at once: an invalid date, an invalid or initial time stamp, or an initial UTCLONG, each together with the unknown zone “XYZ” or the blank zone, and an invalid date with the invalid flag “Y”. The case tests which of the two errors an API reports, whether it reports one at all, and whether the blank zone counts as an error or as UTC."
+      },
+      "kind": "eingabe",
+      "variants": [
+        {
+          "id": "30-februar-xyz",
+          "name": {
+            "de": "Datum 30.02.2026, Zone ‚XYZ‘",
+            "en": "Date 30 Feb 2026, zone ‘XYZ’"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260230",
+              "time": "120000",
+              "tz": "XYZ"
+            }
+          }
+        },
+        {
+          "id": "30-februar-zone-leer",
+          "name": {
+            "de": "Datum 30.02.2026, leere Zone",
+            "en": "Date 30 Feb 2026, blank zone"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260230",
+              "time": "120000",
+              "tz": ""
+            }
+          }
+        },
+        {
+          "id": "ts-0-xyz",
+          "name": {
+            "de": "Zeitstempel 0, Zone ‚XYZ‘",
+            "en": "Time stamp 0, zone ‘XYZ’"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "0",
+              "tz": "XYZ"
+            }
+          }
+        },
+        {
+          "id": "ts-0-zone-leer",
+          "name": {
+            "de": "Zeitstempel 0, leere Zone",
+            "en": "Time stamp 0, blank zone"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "0",
+              "tz": ""
+            }
+          }
+        },
+        {
+          "id": "ts-30-februar-xyz",
+          "name": {
+            "de": "Zeitstempel mit 30.02.2026, Zone ‚XYZ‘",
+            "en": "Time stamp with 30 Feb 2026, zone ‘XYZ’"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "20260230120000",
+              "tz": "XYZ"
+            }
+          }
+        },
+        {
+          "id": "ts-30-februar-zone-leer",
+          "name": {
+            "de": "Zeitstempel mit 30.02.2026, leere Zone",
+            "en": "Time stamp with 30 Feb 2026, blank zone"
+          },
+          "inputs": {
+            "raw": {
+              "timestamp": "20260230120000",
+              "tz": ""
+            }
+          }
+        },
+        {
+          "id": "utclong-initial-xyz",
+          "name": {
+            "de": "Initialer UTCLONG, Zone ‚XYZ‘",
+            "en": "Initial UTCLONG, zone ‘XYZ’"
+          },
+          "inputs": {
+            "raw": {
+              "utclong": "",
+              "tz": "XYZ"
+            }
+          }
+        },
+        {
+          "id": "31-februar-kennzeichen-y",
+          "name": {
+            "de": "Datum 31.02.2026, ungültiges Kennzeichen ‚Y‘",
+            "en": "Date 31 Feb 2026, invalid flag ‘Y’"
+          },
+          "inputs": {
+            "raw": {
+              "date": "20260231",
+              "time": "120000",
+              "dst": "Y"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "umgebung-systemzone",
+      "name": {
+        "de": "Zeitzone des Systems",
+        "en": "System time zone"
+      },
+      "explanation": {
+        "de": "Die APIs, die die Zeitzone des Systems liefern, brauchen keinen Zeitpunkt als Eingabe. Der Fall prüft, was sie zurückgeben und ob das zur Einstellung des Systems passt.",
+        "en": "APIs that return the system time zone take no instant as input. The case tests what they return and whether it matches the system’s setting."
+      },
+      "kind": "umgebung",
+      "variants": [
+        {
+          "id": "systemzone",
+          "name": {
+            "de": "Zeitzone des Systems abfragen",
+            "en": "Ask for the system time zone"
+          },
+          "inputs": {
+            "raw": {
+              "query": "system_timezone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "umgebung-benutzerzone",
+      "name": {
+        "de": "Zeitzone des Benutzers",
+        "en": "User time zone"
+      },
+      "explanation": {
+        "de": "Die Zeitzone im Benutzerstamm kann von der des Systems abweichen oder leer sein. Der Fall prüft, was die APIs dafür zurückgeben.",
+        "en": "The time zone in the user master record may differ from the system’s, or be blank. The case tests what the APIs return for it."
+      },
+      "kind": "umgebung",
+      "variants": [
+        {
+          "id": "benutzerzone",
+          "name": {
+            "de": "Zeitzone des Benutzers abfragen",
+            "en": "Ask for the user time zone"
+          },
+          "inputs": {
+            "raw": {
+              "query": "user_timezone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "umgebung-jetzt",
+      "name": {
+        "de": "Aktueller Zeitpunkt",
+        "en": "Current instant"
+      },
+      "explanation": {
+        "de": "APIs für „jetzt“ liefern je nach Art die Ortszeit des Systems, die des Benutzers oder UTC. Der Fall prüft, welche davon, verglichen mit der Uhr des Messprogramms.",
+        "en": "APIs for “now” return system local time, user local time or UTC, depending on the API. The case tests which one, compared against the measuring program’s clock."
+      },
+      "kind": "umgebung",
+      "variants": [
+        {
+          "id": "jetzt",
+          "name": {
+            "de": "Aktuellen Zeitpunkt abfragen",
+            "en": "Ask for the current instant"
+          },
+          "inputs": {
+            "raw": {
+              "query": "now"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

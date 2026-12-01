@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "run": "r3",
+  "system": {
+    "product": "ERP",
+    "release": "SAP_BASIS 750 SP 0030",
+    "kernel": "753 PL 1100",
+    "db": "HDB",
+    "date": "2026-05-04",
+    "tzone_system": "CET",
+    "user_tzone": "CET",
+    "dst_param": "X"
+  },
+  "part": 2,
+  "of": 2,
+  "apis": [
+    {
+      "id": "ib_convert_into_timestamp",
+      "name": "IB_CONVERT_INTO_TIME_STAMP",
+      "kind": "function",
+      "package": "BASIS",
+      "released_cloud": false,
+      "direction": "local-to-utc"
+    }
+  ],
+  "absent": [],
+  "zones": {},
+  "results": [
+    {
+      "api": "ib_convert_into_timestamp",
+      "case": "winter",
+      "variant": "mittag",
+      "call": "IB_CONVERT_INTO_TIME_STAMP",
+      "outcome": "value",
+      "outputs": {
+        "timestamp": "20240115090000"
+      },
+      "unchanged": []
+    },
+    {
+      "api": "ib_convert_into_timestamp",
+      "case": "he-doppelt-1",
+      "variant": "ohne-offset",
+      "call": "IB_CONVERT_INTO_TIME_STAMP",
+      "outcome": "value",
+      "outputs": {
+        "timestamp": "20241027013000"
+      },
+      "unchanged": []
+    },
+    {
+      "api": "ib_convert_into_timestamp",
+      "case": "initial",
+      "variant": "nullen",
+      "call": "IB_CONVERT_INTO_TIME_STAMP",
+      "outcome": "not-applicable",
+      "outputs": {},
+      "unchanged": []
+    }
+  ],
+  "digest": "717d2442d9ed8ed565d70acc8e2f4ca611893037e9ea02764beeacfab5420a03"
+}

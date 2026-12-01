@@ -1,0 +1,32 @@
+{
+  "name": "abap-zeitzonen",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "type": "module",
+  "description": "How SAP converts between German time (CET/CEST) and UTC: measurements and reference site",
+  "scripts": {
+    "test": "node --test \"tools/test/**/*.test.mjs\"",
+    "validate": "node tools/validate.mjs",
+    "build": "node tools/build.mjs",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"site-src/**/*.css\"",
+    "lint:html": "node tools/lint-html.mjs",
+    "smoke": "playwright test -c tools/smoke/playwright.config.mjs",
+    "gen": "node tools/gen-abap.mjs",
+    "gen:check": "node tools/gen-abap.mjs --check"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.0",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "html-validate": "11.22.1",
+    "stylelint": "18.1.0",
+    "stylelint-config-standard": "41.1.0"
+  }
+}

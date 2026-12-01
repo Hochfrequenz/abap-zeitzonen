@@ -1,0 +1,35 @@
+{
+  "recommendations": [
+    {
+      "api": "convert_time_stamp",
+      "verdict": "mit-vorsicht",
+      "for": {
+        "de": "Umrechnung Ortszeit nach UTC",
+        "en": "Converting local time to UTC"
+      },
+      "text": {
+        "de": "Die Anweisung liefert in der doppelten Stunde ohne Offset still einen der beiden Zeitpunkte.",
+        "en": "In the repeated hour without an offset the statement silently returns one of the two instants."
+      },
+      "because": [
+        {
+          "case": "he-doppelt-1",
+          "variant": "ohne-offset"
+        },
+        {
+          "case": "he-doppelt-2",
+          "variant": "normalzeit"
+        }
+      ]
+    }
+  ],
+  "not_measured": [
+    {
+      "api": "cl_abap_tstmp",
+      "reason": {
+        "de": "In diesem Durchlauf nicht gemessen.",
+        "en": "Not measured in this run."
+      }
+    }
+  ]
+}

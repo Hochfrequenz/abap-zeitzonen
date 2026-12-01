@@ -1,0 +1,108 @@
+[
+  {
+    "name": "mixed",
+    "input": [
+      {
+        "z": "Gr\u00fc\u00dfe \"q\" \\",
+        "a": -3,
+        "m": [],
+        "k": {
+          "b": null,
+          "a": true
+        }
+      }
+    ],
+    "canonical": "[{\"a\":-3,\"k\":{\"a\":true,\"b\":null},\"m\":[],\"z\":\"Gr\u00fc\u00dfe \\\"q\\\" \\\\\"}]",
+    "digest": "f7bf2b019ff6e47b757ae60de80a4b75d055bb1f24395491b27ac4509f516d5d"
+  },
+  {
+    "name": "control-chars-lowercase-hex",
+    "input": [
+      {
+        "s": "\u0001\u001a\u001f"
+      }
+    ],
+    "canonical": "[{\"s\":\"\\u0001\\u001a\\u001f\"}]",
+    "digest": "f362155a50fa194952e8f53ef36298ac2ccbb78c17cc4141b2e0d6b4974f8392"
+  },
+  {
+    "name": "short-escapes",
+    "input": [
+      {
+        "s": "\b\f\n\r\t\u000b"
+      }
+    ],
+    "canonical": "[{\"s\":\"\\b\\f\\n\\r\\t\\u000b\"}]",
+    "digest": "f90b601d9723f5e6fb6cd749937a781f5450ba6fd9a7c8c5d128dabeec317662"
+  },
+  {
+    "name": "literal-del-and-slash",
+    "input": [
+      {
+        "s": "a/b\u007f"
+      }
+    ],
+    "canonical": "[{\"s\":\"a/b\u007f\"}]",
+    "digest": "3cabfcd1916593eb55b17e2d175622f5d374b50d32d6ac396389d139aecd3356"
+  },
+  {
+    "name": "literal-line-separators",
+    "input": [
+      {
+        "s": "\u2028\u2029"
+      }
+    ],
+    "canonical": "[{\"s\":\"\u2028\u2029\"}]",
+    "digest": "74d24f9c39f216089342ae6b00f36d8cb46f51dac10c11cd8e1ed747bd420556"
+  },
+  {
+    "name": "astral-value",
+    "input": [
+      {
+        "s": "\ud83d\ude00"
+      }
+    ],
+    "canonical": "[{\"s\":\"\ud83d\ude00\"}]",
+    "digest": "de3a5bdceaa40ed16abf4c6577a0271e9c23f53b57f51623d6c960efbeb4d785"
+  },
+  {
+    "name": "key-order-utf16-not-codepoint",
+    "input": [
+      {
+        "\ufb01": 1,
+        "\ud83d\ude00": 2
+      }
+    ],
+    "canonical": "[{\"\ud83d\ude00\":2,\"\ufb01\":1}]",
+    "digest": "80e8c4458ca2cb6d8ccb96fd7768b99742450bfbf2324989c5711c8fce072e6f"
+  },
+  {
+    "name": "empty-and-nested",
+    "input": [
+      {},
+      [
+        [],
+        [
+          1,
+          [
+            2
+          ]
+        ]
+      ],
+      {
+        "a": {}
+      }
+    ],
+    "canonical": "[{},[[],[1,[2]]],{\"a\":{}}]",
+    "digest": "62883ff978dd7bbaa9215784c23b5d13a57d57e403f8d66a867b4811aac5d3c1"
+  },
+  {
+    "name": "integer-limits",
+    "input": [
+      9007199254740991,
+      -9007199254740991
+    ],
+    "canonical": "[9007199254740991,-9007199254740991]",
+    "digest": "84bad60c1793654a7cdca854230af90af531ecc8f7656e2c7b2bd91890017b37"
+  }
+]

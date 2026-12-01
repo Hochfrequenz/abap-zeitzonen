@@ -1,0 +1,50 @@
+INTERFACE zif_tzm_types PUBLIC.
+  " Types shared by the measurement package. ty_result is one entry of "results" in a part file
+  " (tools/schema.mjs, validatePart); ZCL_TZM_JSON writes it.
+  TYPES:
+    BEGIN OF ty_exception,
+      class  TYPE string,
+      textid TYPE string,
+    END OF ty_exception,
+    BEGIN OF ty_message,
+      id     TYPE string,
+      number TYPE string,
+      type   TYPE string,
+    END OF ty_message,
+    BEGIN OF ty_output,
+      name  TYPE string,
+      value TYPE string,
+    END OF ty_output,
+    ty_outputs TYPE SORTED TABLE OF ty_output WITH UNIQUE KEY name,
+    " Optional JSON keys: sy_subrc only if has_subrc, exception only if has_exception,
+    " message only if has_message, fm_exception and dump only if not empty.
+    BEGIN OF ty_result,
+      api           TYPE string,
+      case_id       TYPE string,
+      variant       TYPE string,
+      call          TYPE string,
+      outcome       TYPE string,
+      outputs       TYPE ty_outputs,
+      unchanged     TYPE string_table,
+      has_subrc     TYPE abap_bool,
+      sy_subrc      TYPE i,
+      fm_exception  TYPE string,
+      has_exception TYPE abap_bool,
+      exception     TYPE ty_exception,
+      has_message   TYPE abap_bool,
+      message       TYPE ty_message,
+      dump          TYPE string,
+    END OF ty_result,
+    ty_results TYPE STANDARD TABLE OF ty_result WITH EMPTY KEY,
+    " Everything of a part file except results and digest. system, apis, absent and zones are
+    " JSON text, written with ZCL_TZM_JSON=>node( ); empty apis/absent stand for [], empty zones for {}.
+    BEGIN OF ty_part_header,
+      run    TYPE string,
+      part   TYPE i,
+      of     TYPE i,
+      system TYPE string,
+      apis   TYPE string,
+      absent TYPE string,
+      zones  TYPE string,
+    END OF ty_part_header.
+ENDINTERFACE.

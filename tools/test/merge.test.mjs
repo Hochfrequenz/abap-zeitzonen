@@ -170,7 +170,7 @@ test('measured api metadata beats absent metadata, whatever the run order', () =
   }
 });
 
-test('skipped catalogue entries join not_measured, all sorted by api id, with the SAP name', () => {
+test('skipped catalogue entries stay out of not_measured; hand-written ones get the SAP name', () => {
   const x = input();
   const entry = { kind: 'function', package: 'P', released_cloud: false, direction: 'lookup', systems: ['r3'] };
   x.apis = {
@@ -183,11 +183,7 @@ test('skipped catalogue entries join not_measured, all sorted by api id, with th
   };
   const hand = load('empfehlungen.json').not_measured;
   assert.deepEqual(hand.map((n) => n.api), ['cl_abap_tstmp']);
-  assert.deepEqual(merge(x).not_measured, [
-    { api: 'a_skip', name: 'A_NAME', reason: { de: 'a', en: 'a' } },
-    { ...hand[0], name: 'CL_ABAP_TSTMP' },
-    { api: 'zz_skip', name: 'ZZ', reason: { de: 'z', en: 'z' } },
-  ]);
+  assert.deepEqual(merge(x).not_measured, [{ ...hand[0], name: 'CL_ABAP_TSTMP' }]);
 });
 
 test('merge works without a catalogue', () => {

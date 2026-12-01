@@ -64,7 +64,7 @@ test('loadData reads every part file of every run directory, and nothing else', 
   const data = loadData(fx);
   assert.deepEqual(data.runs.map((p) => `${p.run}/${p.part}`), ['r3/1', 'r3/2', 's4/1']);
   assert.deepEqual(merge(data).absent, { r3: ['convert_utclong'], s4: [] });
-  assert.ok(merge(data).not_measured.some((n) => n.api === 'tzon_sys_default'), 'skipped catalogue entries reach not_measured');
+  assert.ok(!merge(data).not_measured.some((n) => n.api === 'tzon_sys_default'), 'skipped catalogue entries stay out of not_measured');
   const dir = mkdtempSync(path.join(tmpdir(), 'zeitzonen-load-'));
   try {
     cpSync(fx, dir, { recursive: true });

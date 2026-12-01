@@ -199,3 +199,15 @@ test('the note of a catalogue entry is added to the measured api', () => {
   assert.deepEqual(apis.find((a) => a.id === 'convert_time_stamp').note, note);
   assert.ok(apis.filter((a) => a.id !== 'convert_time_stamp').every((a) => !('note' in a)));
 });
+
+test('real data: clock readers are not marked as differing between R/3 and S/4, real differences are', async () => {
+  const { loadData } = await import('../build.mjs');
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data');
+  const m = merge(loadData(root));
+  const differs = (api) => Object.values(m.matrix[api] ?? {}).some((c) => c.differs);
+  // Ignores the input and returns the current time: differs only by time of measurement.
+  assert.equal(differs('cl_swf_utl_timecalc_input_local_to_utc'), false);
+  assert.equal(differs('tz_location_systemclock'), false);
+  // Real difference at the autumn switch.
+  assert.equal(m.matrix.cl_abap_tstmp_systemtstmp_utc2syst['he-umschalt/vor'].differs, true);
+});

@@ -236,12 +236,19 @@ export function apiPage(lang, ctx, api) {
   if (note) attrs.push([esc(T.apiNotMeasuredNote[lang]), fmt(note.reason[lang])]);
   if (api.note) attrs.push([esc(T.apiNote[lang]), fmt(api.note[lang])]);
 
-  const calls = [...new Set(Object.values(row).flatMap((c) => Object.values(c.runs).map((r) => r.call)))];
-  const callBlock = calls.length === 0
-    ? ''
-    : groupBox('h-aufruf', esc(calls.length === 1 ? T.apiCall[lang] : T.apiCalls[lang]), calls.map((c) => `<pre class="code"><code>${esc(c)}</code></pre>`).join('\n'));
-
   const cases = ctx.casesJson.cases;
+  // One example call (the first case/variant in case order that has one): the calls
+  // of the other cases differ only in the input values.
+  let example = null;
+  for (const c of cases) {
+    for (const v of c.variants) {
+      const call = Object.values(row[`${c.id}/${v.id}`]?.runs ?? {}).map((r) => r.call).find(Boolean);
+      if (call && !example) example = { call, caseName: c.name[lang] };
+    }
+  }
+  const callBlock = !example
+    ? ''
+    : groupBox('h-aufruf', esc(T.apiCall[lang]), `<pre class="code"><code>${esc(example.call)}</code></pre>\n<p class="hint">${esc(t('apiCallExample', lang, example.caseName))}</p>`);
   const cells = cases.flatMap((c) => c.variants.map((v) => cellAt(`${c.id}/${v.id}`)));
   const cols = columnsFor(cells, ctx, lang);
   const width = 1 + cols.headers.length;

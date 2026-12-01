@@ -112,9 +112,21 @@ export function merge({ cases, runs, recommendations, apis }) {
     const cell = (row[`${r.case}/${r.variant}`] ??= { runs: {}, differs: false });
     cell.runs[r.run] = r;
   }
+  // A result that contains the date of its own run reads the clock (no case uses
+  // that date as input); such results differ between runs only by the time of
+  // measurement, so they are not marked as differing.
+  const runDate = new Map(sortedRuns.map((run) => [run.run, String(run.system?.date ?? '')]));
+  const readsClock = (r) => {
+    const d = runDate.get(r.run);
+    if (!/^\d{4}-\d\d-\d\d$/.test(d)) return false;
+    const [y, m, day] = d.split('-');
+    const forms = [`${y}${m}${day}`, `${day}.${m}.${y}`, d];
+    return Object.values(r.outputs ?? {}).some((v) => forms.some((f) => String(v).includes(f)));
+  };
   for (const row of Object.values(matrix)) {
     for (const cell of Object.values(row)) {
-      cell.differs = new Set(Object.values(cell.runs).map(comparable)).size > 1;
+      const runsOf = Object.values(cell.runs);
+      cell.differs = !runsOf.every(readsClock) && new Set(runsOf.map(comparable)).size > 1;
     }
   }
 

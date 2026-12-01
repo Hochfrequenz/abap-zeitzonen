@@ -2,7 +2,9 @@
 // APIs for the same input. Computed from the measured results, never
 // maintained by hand.
 //
-// Only conversion APIs (direction local-to-utc / utc-to-local) take part.
+// Only conversion APIs (direction local-to-utc / utc-to-local) and only cases about
+// real points in time and switches take part (not initial, ungueltig, zone, rand,
+// vorrang, umgebung-*).
 // A result with outcome `value` is reduced to a 14-digit timestamp
 // (YYYYMMDDhhmmss); one that cannot be reduced is not compared. Results are
 // grouped by direction, case, variant and run. Left out of the comparison:
@@ -16,6 +18,11 @@
 
 const CONVERSIONS = new Set(['local-to-utc', 'utc-to-local']);
 const PLAIN_CASES = new Set(['winter', 'sommer']);
+// Cases about malformed input, zones, calendar edges and the environment: the
+// results differ there by design (error handling), which says nothing about
+// the conversion of a real point in time. Never marked.
+const NOT_COMPARED = new Set(['initial', 'ungueltig', 'zone', 'rand', 'vorrang']);
+const isCompared = (c) => !NOT_COMPARED.has(c) && !c.startsWith('umgebung-');
 const MIN_APIS = 3;
 
 // 14-digit timestamp of an outputs object, or null.
@@ -54,7 +61,7 @@ export function findDeviations(results, apis) {
   const perApi = new Map(); // api -> Set of values over all groups
   for (const r of results) {
     const d = direction.get(r.api);
-    if (!CONVERSIONS.has(d) || r.outcome === 'not-applicable') continue;
+    if (!CONVERSIONS.has(d) || r.outcome === 'not-applicable' || !isCompared(r.case)) continue;
     const value = r.outcome === 'value' ? normalize(r.outputs) ?? 'value?' : r.outcome;
     const key = JSON.stringify([d, r.case, r.variant, r.run]);
     if (!groups.has(key)) groups.set(key, { case: r.case, variant: r.variant, run: r.run, values: new Map() });

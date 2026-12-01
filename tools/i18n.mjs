@@ -221,9 +221,41 @@ export const T = {
   // Cell texts shared with the picker: notMeasured, differs, bothSystems,
   // allSystems, result, onlyOn, outcome*, unchanged (site-src/result-cells.mjs).
   ...CELL_TEXT,
+  // Answer boxes on the home page
+  answersTitle: { de: 'Kurz beantwortet', en: 'Short answers' },
+  answersIntro: {
+    de: 'Die Antworten stammen aus den Messungen auf R/3 und S/4. Unter dem Code führen die Links zu den Belegen.',
+    en: 'The answers come from the measurements on R/3 and S/4. The links below the code lead to the evidence.',
+  },
+  answerSnippet: { de: 'ABAP-Beispiel: {0}', en: 'ABAP example: {0}' },
+  answerCopy: { de: 'Kopieren', en: 'Copy' },
+  answerCopied: { de: 'Kopiert', en: 'Copied' },
+  answerAvoid: { de: 'Meiden', en: 'Avoid' },
+  answerEvidence: { de: 'Belege', en: 'Evidence' },
+  answerApiPages: { de: 'APIs', en: 'APIs' },
+  legendValues: {
+    de: 'Sentinel: Werte wie `40404040404040` setzt die Messung vor jedem Aufruf in die Ausgabeparameter. Taucht so ein Wert im Ergebnis auf, hat die API den Parameter nicht gesetzt; es ist kein Umrechnungsergebnis. „unverändert“ nennt die Parameter, die ihren Startwert behalten haben.',
+    en: 'Sentinel: values like `40404040404040` are put into the output parameters by the measurement before every call. If such a value shows up in a result, the API did not set the parameter; it is not a conversion result. “Unchanged” lists the parameters that kept their start value.',
+  },
+  metaHome: {
+    de: 'Ortszeit nach UTC, UTC nach Ortszeit, fehlende und doppelte Stunde: ABAP-Beispiele, belegt durch Messungen auf R/3 und S/4.',
+    en: 'Local time to UTC, UTC to local time, missing and repeated hour: ABAP examples backed by measurements on R/3 and S/4.',
+  },
+  metaApi: {
+    de: '{0}: gemessene Ergebnisse für MEZ/MESZ <-> UTC an den Sommerzeit-Umschaltungen auf R/3 und S/4',
+    en: '{0}: measured results for CET/CEST <-> UTC at DST switches on R/3 and S/4',
+  },
+  metaCase: {
+    de: '{0}: Ergebnis jeder API für MEZ/MESZ <-> UTC, gemessen auf R/3 und S/4',
+    en: '{0}: result of every API for CET/CEST <-> UTC, measured on R/3 and S/4',
+  },
+  noApplicableRows: {
+    de: '{0} von {1} Fall-Varianten sind für diese API nicht anwendbar und hier ausgeblendet: Sie nimmt die Eingabeart dieser Varianten nicht entgegen (z. B. Ortszeit statt Zeitstempel).',
+    en: '{0} of {1} case variants do not apply to this API and are hidden here: it does not accept the kind of input of those variants (e.g. local time instead of a timestamp).',
+  },
   deviatesLegend: {
-    de: '≠ Dieses Ergebnis weicht vom Ergebnis der Mehrheit vergleichbarer APIs für dieselbe Eingabe ab. Verglichen werden nur Umrechnungs-APIs, die auf die Eingabe reagieren; ohne eindeutige Mehrheit oder mit weniger als drei APIs wird nicht markiert.',
-    en: '≠ This result differs from the result of the majority of comparable APIs for the same input. Only conversion APIs that react to the input are compared; with no clear majority or fewer than three APIs nothing is marked.',
+    de: '≠ Dieses Ergebnis weicht vom Ergebnis der Mehrheit vergleichbarer APIs für dieselbe Eingabe ab. Verglichen werden nur Umrechnungs-APIs, die auf die Eingabe reagieren, und nur Fälle zu echten Zeitpunkten und Umschaltungen (nicht ungültige oder initiale Eingaben, Zonen, Randwerte, Umgebung). Ohne eindeutige Mehrheit oder mit weniger als drei APIs wird nicht markiert.',
+    en: '≠ This result differs from the result of the majority of comparable APIs for the same input. Compared are only conversion APIs that react to the input and only cases about real points in time and switches (not invalid or initial input, zones, edge values, environment). With no clear majority or fewer than three APIs nothing is marked.',
   },
   listOf: { de: 'Liste: {0}', en: 'List: {0}' },
   measuredOn: { de: 'Gemessen auf', en: 'Measured on' },

@@ -1,11 +1,12 @@
 // Pages built from the measurement data: home (entry screen), API overview,
 // API pages, case overview and case pages.
-import { T, t, API_KINDS, API_KIND_ONE, CASE_KINDS, CASE_KIND_ONE, DIRECTIONS } from '../i18n.mjs';
+import { T, t, VERDICTS, API_KINDS, API_KIND_ONE, CASE_KINDS, CASE_KIND_ONE, DIRECTIONS } from '../i18n.mjs';
 import { esc, fmt, plain, shown, pagePath, rel, variantAnchor } from './html.mjs';
 import { icon } from './icons.mjs';
 import { renderPage, pushLink } from './frame.mjs';
 import { representativeInput } from '../../site-src/picker.mjs';
 import { matrixCell } from '../../site-src/result-cells.mjs';
+import { answerBoxes } from './answers.mjs';
 import { alvTable, columnsFor, headerCells, rowCells, rowAnchor, measuredNote, verdict } from './results.mjs';
 
 // released_cloud: true, false, or null / missing when it could not be determined.
@@ -119,7 +120,8 @@ export function homePage(lang, ctx) {
     `data-to-case="${esc(T.resultToCase[lang])}"`,
     `data-load-error="${esc(T.casesLoadError[lang])}"`,
   ].join(' ');
-  const body = `${purposeBox(lang, ctx)}
+  const body = `${answerBoxes(here, lang, ctx)}
+${purposeBox(lang, ctx)}
 <fieldset class="group-box">
 <legend class="group-title">${esc(T.groupInstant[lang])}</legend>
 <div class="field-row">
@@ -132,10 +134,11 @@ export function homePage(lang, ctx) {
 <p class="field-hint" id="zeitpunkt-hint">${esc(T.instantHint[lang])}</p>
 </fieldset>
 <section ${result}></section>
+<p class="table-note legend">${fmt(T.legendValues[lang])}</p>
 ${groupBox('h-faelle', esc(T.groupCases[lang]), caseTable(here, lang, ctx, T.groupCases[lang]))}`;
   return renderPage({
     lang, key, heading: T.homeTitle[lang], title: '', appToolbar, body, ctx,
-    scripts: ['home.mjs'], dialogs: valueHelpDialog(here, lang, ctx), help: T.helpHome[lang],
+    description: T.metaHome[lang], scripts: ['home.mjs'], dialogs: valueHelpDialog(here, lang, ctx), help: T.helpHome[lang],
   });
 }
 
@@ -215,6 +218,17 @@ ${rows.map(([k, v]) => `<div class="attr-row"><dt>${k}</dt><dd>${v}</dd></div>`)
 </dl>`;
 }
 
+// Meta description: the first sentence of the recommendation text with its verdict, else a fixed line.
+const MAX_DESCRIPTION = 160;
+function apiDescription(lang, api, recs) {
+  const [rec] = recs;
+  if (!rec) return t('metaApi', lang, api.name);
+  const first = plain(rec.text[lang]).split(/(?<=[.!?])s/)[0];
+  const text = `${api.name}: ${VERDICTS[rec.verdict].word[lang]}. ${first}`;
+  if (text.length <= MAX_DESCRIPTION) return text;
+  return `${text.slice(0, MAX_DESCRIPTION - 1).replace(/s+S*$/, '')}…`;
+}
+
 export function apiPage(lang, ctx, api) {
   const key = { type: 'api', id: api.id };
   const here = pagePath(lang, key);
@@ -242,18 +256,29 @@ export function apiPage(lang, ctx, api) {
   let example = null;
   for (const c of cases) {
     for (const v of c.variants) {
-      const call = Object.values(row[`${c.id}/${v.id}`]?.runs ?? {}).map((r) => r.call).find(Boolean);
+      const call = Object.values(row[`${c.id}/${v.id}`]?.runs ?? {}).filter((r) => r.outcome !== 'not-applicable').map((r) => r.call).find((x) => x && x !== '-');
       if (call && !example) example = { call, caseName: c.name[lang] };
     }
   }
   const callBlock = !example
     ? ''
     : groupBox('h-aufruf', esc(T.apiCall[lang]), `<pre class="code"><code>${esc(example.call)}</code></pre>\n<p class="hint">${esc(t('apiCallExample', lang, example.caseName))}</p>`);
-  const cells = cases.flatMap((c) => c.variants.map((v) => cellAt(`${c.id}/${v.id}`)));
+  // Rows in which every run is not-applicable (the API does not take that kind of input) are hidden.
+  const notApplicable = (cell) => {
+    const rs = Object.values(cell?.runs ?? {});
+    return rs.length > 0 && rs.every((r) => r.outcome === 'not-applicable');
+  };
+  const total = cases.reduce((n, c) => n + c.variants.length, 0);
+  const shownCases = cases
+    .map((c) => ({ c, variants: c.variants.filter((v) => !notApplicable(cellAt(`${c.id}/${v.id}`))) }))
+    .filter((x) => x.variants.length > 0);
+  const hidden = total - shownCases.reduce((n, x) => n + x.variants.length, 0);
+  const hiddenNote = hidden > 0 ? `<p class="hint">${esc(t('noApplicableRows', lang, hidden, total))}</p>` : '';
+  const cells = shownCases.flatMap(({ c, variants }) => variants.map((v) => cellAt(`${c.id}/${v.id}`)));
   const cols = columnsFor(cells, ctx, lang);
   const width = 1 + cols.headers.length;
-  const bodies = cases.map((c) => {
-    const rows = c.variants.map((v) => {
+  const bodies = shownCases.map(({ c, variants }) => {
+    const rows = variants.map((v) => {
       const cell = cellAt(`${c.id}/${v.id}`);
       return `<tr id="${esc(rowAnchor({ case: c.id, variant: v.id }))}"><th scope="row"><a href="${esc(variantHref(here, lang, c.id, v.id))}">${esc(v.name[lang])}</a></th>${rowCells(cell, cols, ctx, lang, here, { case: c.id, variant: v.id })}</tr>`;
     });
@@ -264,7 +289,9 @@ ${rows.join('\n')}
   });
   const head = `<th scope="col">${esc(T.colCase[lang])}</th>${headerCells(cols, ctx)}`;
   const matrix = groupBox('h-ergebnisse', esc(T.apiMatrix[lang]), `${alvTable(`${T.apiMatrix[lang]}: ${api.name}`, head, bodies, lang)}
-${measuredNote(cols, ctx, lang, cells)}`);
+${measuredNote(cols, ctx, lang, cells)}
+${hiddenNote}
+<p class="table-note legend">${fmt(T.legendValues[lang])}</p>`);
 
   const body = [
     recommendationBlock(here, lang, ctx, recs),
@@ -275,7 +302,7 @@ ${measuredNote(cols, ctx, lang, cells)}`);
   const appToolbar = [pushLink(here, lang, { type: 'apis' }, T.toApiOverview[lang], 'back'), pushLink(here, lang, { type: 'cases' }, T.toCaseOverview[lang])].join('\n');
   return renderPage({
     lang, key, heading: t('apiTitle', lang, api.name), title: api.name, appToolbar, body, ctx,
-    description: `${api.name}: ${T.apiMatrix[lang]}`,
+    description: apiDescription(lang, api, recs),
   });
 }
 
@@ -328,11 +355,12 @@ ${table}
   });
 
   const none = apis.length === 0 ? `<p class="message-line">${esc(T.caseNoApis[lang])}</p>` : '';
-  const body = [explanation, recBox, none, ...variants].filter(Boolean).join('\n');
+  const legend = apis.length > 0 ? `<p class="table-note legend">${fmt(T.legendValues[lang])}</p>` : '';
+  const body = [explanation, recBox, none, ...variants, legend].filter(Boolean).join('\n');
   const appToolbar = [pushLink(here, lang, { type: 'cases' }, T.toCaseOverview[lang], 'back'), pushLink(here, lang, { type: 'apis' }, T.toApiOverview[lang])].join('\n');
   return renderPage({
     lang, key, heading: t('caseTitle', lang, c.name[lang]), title: c.name[lang], appToolbar, body, ctx,
-    description: plain(c.explanation[lang]),
+    description: t('metaCase', lang, plain(c.name[lang])),
   });
 }
 

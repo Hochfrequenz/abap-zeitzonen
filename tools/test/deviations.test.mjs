@@ -113,3 +113,19 @@ test('real data: a highlighted row links to a majority API page', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('cases about invalid input, zones, edges and the environment are never marked', () => {
+  const skipped = /^(initial|ungueltig|zone|rand|vorrang|umgebung-[a-z]+)\//;
+  for (const [api, row] of Object.entries(data.matrix)) {
+    for (const [at, cell] of Object.entries(row)) {
+      if (skipped.test(at)) assert.equal(cell.deviates, undefined, `${api} ${at}`);
+    }
+  }
+});
+
+test('the exclusion applies to the case, not to the api', () => {
+  const { apis, results } = sample();
+  const moved = results.map((r) => ({ ...r, case: 'ungueltig' }));
+  assert.equal(findDeviations(moved, apis).size, 0);
+  assert.ok(findDeviations(results, apis).size > 0);
+});

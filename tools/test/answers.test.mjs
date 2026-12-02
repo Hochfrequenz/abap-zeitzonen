@@ -118,10 +118,10 @@ test('api pages: the call example is a real call, not-applicable rows are hidden
   const ts = page('de/api/convert_time_stamp.html');
   assert.match(ts, /<pre class="code"><code>CONVERT TIME STAMP /);
   assert.doesNotMatch(ts, /id="r-fr-luecke-ortszeit"/);
-  assert.match(ts, /\d+ von \d+ Fall-Varianten sind für diese API nicht anwendbar/);
+  assert.match(ts, /\d+ von \d+ Fall-Varianten passen nicht zu dieser API/);
   assert.ok(ts.includes('40404040404040'));
   const loc2syst = page('de/api/cl_abap_tstmp_systemtstmp_loc2syst.html');
   assert.match(loc2syst, /<pre class="code"><code>[^-<]/);
-  assert.ok(page('en/api/convert_time_stamp.html').includes('case variants do not apply to this API'));
+  assert.ok(page('en/api/convert_time_stamp.html').includes('case variants do not fit this API'));
   assert.ok(page('de/fall/winter.html').includes('40404040404040'));
 });

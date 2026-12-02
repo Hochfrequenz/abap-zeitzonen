@@ -372,7 +372,7 @@ test('without runs the purpose box claims no measurement', () => {
       assert.doesNotMatch(box, lang === 'de' ? /\bwurden?\b|Gemessen:/ : /\bwas measured\b|\bwere measured\b|Measured:/, `${lang}: claims a measurement`);
       // outcomes are possibilities, not results: no "liefert"/"returns" in the present tense
       assert.doesNotMatch(box, lang === 'de' ? /\bliefert\b/ : /\breturns\b/, `${lang}: states a result as fact`);
-      assert.match(box, lang === 'de' ? /Je nach API kann das Ergebnis abweichen/ : /the result can differ/, `${lang}: outcomes must be hedged`);
+      assert.match(box, lang === 'de' ? /Je nach API kommt ein anderes Ergebnis/ : /you get a different result/, `${lang}: outcomes must be hedged`);
     }
   } finally {
     rmSync(bare.dir, { recursive: true, force: true });

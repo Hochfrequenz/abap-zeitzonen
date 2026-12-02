@@ -23,8 +23,8 @@ export const ANSWERS = [
     title: { de: 'Ortszeit nach UTC', en: 'Local time to UTC' },
     api: CDTS,
     summary: {
-      de: '`CONVERT DATE … INTO TIME STAMP … TIME ZONE` prüft die Eingabe und meldet Fehler über `sy-subrc`. Bei 12 und 8 bleibt das Ziel unverändert.',
-      en: '`CONVERT DATE … INTO TIME STAMP … TIME ZONE` checks the input and reports errors through `sy-subrc`. With 12 and 8 the target stays unchanged.',
+      de: '`CONVERT DATE … INTO TIME STAMP … TIME ZONE` prüft die Eingabe und setzt bei Fehlern `sy-subrc`. Bei 12 und 8 bleibt das Ziel unverändert.',
+      en: '`CONVERT DATE … INTO TIME STAMP … TIME ZONE` checks the input and sets `sy-subrc` on errors. With 12 and 8 the target stays unchanged.',
     },
     snippet: {
       de: `DATA lv_utc TYPE timestamp.
@@ -57,8 +57,8 @@ ENDCASE.`,
     avoid: [{
       api: SYST2UTC,
       reason: {
-        de: 'meldet in der fehlenden Stunde keinen Fehler und liefert in der doppelten Stunde keine der beiden Lesarten',
-        en: 'reports no error in the missing hour and gives neither reading in the repeated hour',
+        de: 'kein Fehler in der fehlenden Stunde, und in der doppelten Stunde kommt keine der beiden Lesarten heraus',
+        en: 'no error in the missing hour, and in the repeated hour neither reading comes out',
       },
     }],
     proof: [
@@ -78,8 +78,8 @@ ENDCASE.`,
     title: { de: 'UTC nach Ortszeit', en: 'UTC to local time' },
     api: CTS,
     summary: {
-      de: '`CONVERT TIME STAMP … TIME ZONE` liefert Datum, Uhrzeit und Sommerzeitkennzeichen und meldet Fehler über `sy-subrc`.',
-      en: '`CONVERT TIME STAMP … TIME ZONE` returns date, time and the daylight saving flag and reports errors through `sy-subrc`.',
+      de: '`CONVERT TIME STAMP … TIME ZONE` liefert Datum, Uhrzeit und Sommerzeitkennzeichen. Fehler stehen in `sy-subrc`.',
+      en: '`CONVERT TIME STAMP … TIME ZONE` returns date, time and the daylight saving flag. Errors end up in `sy-subrc`.',
     },
     snippet: {
       de: `DATA: lv_date TYPE d, lv_time TYPE t, lv_dst TYPE c LENGTH 1.
@@ -112,8 +112,8 @@ ENDCASE.`,
     avoid: [{
       api: UTC2SYST,
       reason: {
-        de: 'weicht in der doppelten Stunde vom Kalender ab (00:30 UTC ergibt 02:15 statt 02:30)',
-        en: 'departs from the calendar in the repeated hour (00:30 UTC gives 02:15 instead of 02:30)',
+        de: 'weicht in der doppelten Stunde vom Kalender ab, aus 00:30 UTC wird 02:15 statt 02:30',
+        en: 'departs from the calendar in the repeated hour, 00:30 UTC becomes 02:15 instead of 02:30',
       },
     }],
     proof: [
@@ -132,8 +132,8 @@ ENDCASE.`,
     title: { de: 'Fehlende Stunde (März)', en: 'Missing hour (March)' },
     api: CDTS,
     summary: {
-      de: 'Am 29.03.2026 gibt es 02:00 bis 02:59:59 Ortszeit nicht. `CONVERT DATE … INTO TIME STAMP` meldet das mit `sy-subrc` 12, auch mit `DAYLIGHT SAVING TIME` `\'X\'` oder `\' \'`. Das Ziel bleibt unverändert.',
-      en: 'On 29 March 2026 local time 02:00 to 02:59:59 does not exist. `CONVERT DATE … INTO TIME STAMP` reports it with `sy-subrc` 12, also with `DAYLIGHT SAVING TIME` `\'X\'` or `\' \'`. The target stays unchanged.',
+      de: 'Am 29.03.2026 gibt es 02:00 bis 02:59:59 Ortszeit nicht. `CONVERT DATE … INTO TIME STAMP` setzt dafür `sy-subrc` 12, auch mit `DAYLIGHT SAVING TIME` `\'X\'` oder `\' \'`. Das Ziel bleibt unverändert.',
+      en: 'On 29 March 2026 local time 02:00 to 02:59:59 does not exist. `CONVERT DATE … INTO TIME STAMP` sets `sy-subrc` 12 for it, also with `DAYLIGHT SAVING TIME` `\'X\'` or `\' \'`. The target stays unchanged.',
     },
     snippet: {
       de: `DATA lv_utc TYPE timestamp.
@@ -162,8 +162,8 @@ ENDIF.`,
     avoid: [{
       api: SYST2UTC,
       reason: {
-        de: 'meldet keinen Fehler (`sy-subrc` 0), das Ziel bleibt unverändert',
-        en: 'reports no error (`sy-subrc` 0), the target stays unchanged',
+        de: 'kein Fehler (`sy-subrc` 0), das Ziel bleibt unverändert',
+        en: 'no error (`sy-subrc` 0), the target stays unchanged',
       },
     }],
     proof: [
@@ -180,8 +180,8 @@ ENDIF.`,
     title: { de: 'Doppelte Stunde (Oktober)', en: 'Repeated hour (October)' },
     api: CDTS,
     summary: {
-      de: 'Am 25.10.2026 kommt 02:00 bis 02:59:59 zweimal vor. Ohne Angabe gilt die erste Lesart (Sommerzeit). Mit `DAYLIGHT SAVING TIME` wählst du: `\'X\'` Sommerzeit, `\' \'` Winterzeit.',
-      en: 'On 25 October 2026 02:00 to 02:59:59 occurs twice. Without a flag the first reading (summer time) applies. `DAYLIGHT SAVING TIME` chooses: `\'X\'` summer time, `\' \'` winter time.',
+      de: 'Am 25.10.2026 gibt es 02:00 bis 02:59:59 zweimal. Ohne Angabe gilt die erste Lesart (Sommerzeit). Mit `DAYLIGHT SAVING TIME` legst du sie fest: `\'X\'` Sommerzeit, `\' \'` Winterzeit.',
+      en: 'On 25 October 2026 02:00 to 02:59:59 happens twice. Without a flag the first reading (summer time) applies. With `DAYLIGHT SAVING TIME` you pick one: `\'X\'` summer time, `\' \'` winter time.',
     },
     snippet: {
       de: `DATA lv_utc TYPE timestamp.
@@ -227,8 +227,8 @@ ENDIF.`,
     title: { de: 'Aktuelle Zeit', en: 'Current time' },
     api: 'tz_utc_systemclock',
     summary: {
-      de: 'Aktuelles UTC liefert `TZ_UTC_SYSTEMCLOCK` (R/3 und S/4, nicht freigegeben); die Ortszeit des Benutzers `TZ_USER_SYSTEMCLOCK`. Welche Zeit `GET TIME STAMP FIELD` und `utclong_current( )` liefern, zeigt die Messung nicht.',
-      en: 'Current UTC comes from `TZ_UTC_SYSTEMCLOCK` (R/3 and S/4, not released); the user local time from `TZ_USER_SYSTEMCLOCK`. Which time `GET TIME STAMP FIELD` and `utclong_current( )` give, the measurement does not show.',
+      de: 'Aktuelles UTC kommt von `TZ_UTC_SYSTEMCLOCK` (R/3 und S/4, nicht freigegeben), die Ortszeit des Benutzers von `TZ_USER_SYSTEMCLOCK`. Was `GET TIME STAMP FIELD` und `utclong_current( )` liefern, steht nicht in der Messung.',
+      en: 'Current UTC comes from `TZ_UTC_SYSTEMCLOCK` (R/3 and S/4, not released), the user local time from `TZ_USER_SYSTEMCLOCK`. What `GET TIME STAMP FIELD` and `utclong_current( )` return is not in the measurement.',
     },
     snippet: {
       de: `DATA: lv_date TYPE d, lv_time TYPE t, lv_ts TYPE timestamp.
@@ -257,8 +257,8 @@ ENDIF.
     avoid: [{
       api: 'cl_abap_context_info_get_system_time',
       reason: {
-        de: 'liefert trotz des Namens UTC, nicht die Ortszeit des Systems (nur S/4)',
-        en: 'returns UTC despite its name, not the system local time (S/4 only)',
+        de: 'liefert UTC, nicht die Ortszeit des Systems (nur S/4)',
+        en: 'returns UTC, not the system local time (S/4 only)',
       },
     }],
     proof: [

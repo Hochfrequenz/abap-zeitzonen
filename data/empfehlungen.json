@@ -8,8 +8,8 @@
         "en": "Local time (date and time with a zone) to UTC"
       },
       "text": {
-        "de": "`CONVERT DATE … INTO TIME STAMP` setzt bei den Randfällen `sy-subrc` und lässt das Ziel unverändert. 12 kommt bei Zeit in der fehlenden Stunde, initialem oder ungültigem Datum (auch 29.02.2100) und widersprüchlichem Sommerzeitkennzeichen, 8 bei unbekannter oder kleingeschriebener Zone. Bei leerer Zone kommt 4, und das Ziel wird trotzdem gefüllt, als wäre die Eingabe UTC. In der doppelten Stunde gilt ohne `DAYLIGHT SAVING TIME` die erste Lesart (Sommerzeit), mit `' '` die zweite. Der 29.02.2000 ist gültig. R/3 und S/4 liefern in allen gemessenen Fällen dasselbe.",
-        "en": "`CONVERT DATE … INTO TIME STAMP` sets `sy-subrc` on the edge cases and leaves the target alone. 12 comes for a time in the missing hour, an initial or invalid date (29 Feb 2100 too) and a contradicting daylight saving flag, 8 for an unknown or lower-case zone. An empty zone gives 4, and the target is still filled, as if the input were UTC. In the repeated hour the first reading (summer time) applies without `DAYLIGHT SAVING TIME`, with `' '` the second. 29 Feb 2000 is valid. R/3 and S/4 return the same in every measured case."
+        "de": "`CONVERT DATE … INTO TIME STAMP` setzt bei Randfällen `sy-subrc` und lässt das Ziel unverändert. 12 bei Zeit in der fehlenden Stunde, initialem oder ungültigem Datum (auch 29.02.2100) und widersprüchlichem Sommerzeitkennzeichen. 8 bei unbekannter oder kleingeschriebener Zone. 4 bei leerer Zone, das Ziel enthält dann die Eingabe als UTC. In der doppelten Stunde gilt ohne `DAYLIGHT SAVING TIME` die erste Lesart, die Sommerzeit, mit `' '` die zweite. Der 29.02.2000 ist gültig. R/3 und S/4 liefern in allen gemessenen Fällen dasselbe.",
+        "en": "`CONVERT DATE … INTO TIME STAMP` sets `sy-subrc` on edge cases and leaves the target unchanged. 12 for a time in the missing hour, an initial or invalid date (29 Feb 2100 too) and a contradicting daylight saving flag. 8 for an unknown or lower-case zone. 4 for an empty zone, the target then holds the input as UTC. In the repeated hour the first reading, summer time, applies without `DAYLIGHT SAVING TIME`, and the second with `' '`. 29 Feb 2000 is valid. R/3 and S/4 return the same in every measured case."
       },
       "because": [
         { "case": "fr-luecke", "variant": "ortszeit" },
@@ -32,8 +32,8 @@
         "en": "Local time (date and time with a zone) to UTC, S/4 only"
       },
       "text": {
-        "de": "`CONVERT DATE … INTO UTCLONG` prüft wie die Zeitstempel-Variante, löst aber `CX_SY_CONVERSION_NO_DATE_TIME` aus, statt `sy-subrc` zu setzen. Das betrifft die fehlende Stunde, ungültiges Datum, unbekannte oder kleingeschriebene Zone und widersprüchliches Kennzeichen. Die doppelte Stunde wird wie dort aufgelöst, ohne Kennzeichen gilt die erste Lesart. Zwei Ränder laufen ohne Fehler durch: initiales Datum mit initialer Zeit ergibt ein initiales UTCLONG, und eine leere Zone gilt als UTC. Gibt es nur auf S/4.",
-        "en": "`CONVERT DATE … INTO UTCLONG` checks like the time stamp variant but raises `CX_SY_CONVERSION_NO_DATE_TIME` instead of setting `sy-subrc`. That covers the missing hour, an invalid date, an unknown or lower-case zone and a contradicting flag. The repeated hour resolves as there, the first reading without a flag. Two edges pass without an error: an initial date with an initial time gives an initial UTCLONG, and an empty zone counts as UTC. Exists on S/4 only."
+        "de": "`CONVERT DATE … INTO UTCLONG` prüft wie die Zeitstempel-Variante und löst `CX_SY_CONVERSION_NO_DATE_TIME` aus. Das gilt für die fehlende Stunde, ungültiges Datum, unbekannte oder kleingeschriebene Zone und widersprüchliches Kennzeichen. Die doppelte Stunde wird wie dort aufgelöst, ohne Kennzeichen gilt die erste Lesart. Zwei Ränder laufen ohne Fehler durch. Initiales Datum mit initialer Zeit ergibt ein initiales UTCLONG, eine leere Zone gilt als UTC. Gibt es nur auf S/4.",
+        "en": "`CONVERT DATE … INTO UTCLONG` checks like the time stamp variant and raises `CX_SY_CONVERSION_NO_DATE_TIME`. That covers the missing hour, an invalid date, an unknown or lower-case zone and a contradicting flag. The repeated hour resolves as there, the first reading without a flag. Two edges pass without an error. An initial date with an initial time gives an initial UTCLONG, an empty zone counts as UTC. Exists on S/4 only."
       },
       "because": [
         { "case": "fr-luecke", "variant": "ortszeit" },
@@ -50,12 +50,12 @@
       "api": "cl_abap_tstmp_systemtstmp_syst2utc",
       "verdict": "meiden",
       "for": {
-        "de": "Ortszeit nach UTC (Systemzeit nach UTC)",
-        "en": "Local time to UTC (system time to UTC)"
+        "de": "Systemzeit nach UTC",
+        "en": "System time to UTC"
       },
       "text": {
-        "de": "`CL_ABAP_TSTMP=>SYSTEMTSTMP_SYST2UTC` rechnet nur aus der Systemzone (kein Zonenparameter) und in kontinuierlicher Systemzeit. In der doppelten Stunde ergibt 02:30 den Wert 01:00 UTC und 02:59:59 den Wert 01:59:58. Das ist weder die erste Lesart (00:30, 00:59:59) noch die zweite (01:30, 01:59:59). Zeit in der fehlenden Stunde gibt keinen Fehler, das Ziel bleibt unverändert. Ein initiales Datum löst `CX_PARAMETER_INVALID_RANGE` aus. R/3 und S/4 stimmen überein. Besser `CONVERT DATE … INTO TIME STAMP` nehmen.",
-        "en": "`CL_ABAP_TSTMP=>SYSTEMTSTMP_SYST2UTC` converts from the system zone only (no zone parameter) and in continuous system time. In the repeated hour 02:30 gives 01:00 UTC and 02:59:59 gives 01:59:58. That is neither the first reading (00:30, 00:59:59) nor the second (01:30, 01:59:59). A time in the missing hour gives no error, the target stays unchanged. An initial date raises `CX_PARAMETER_INVALID_RANGE`. R/3 and S/4 agree. Better use `CONVERT DATE … INTO TIME STAMP`."
+        "de": "`CL_ABAP_TSTMP=>SYSTEMTSTMP_SYST2UTC` hat keinen Zonenparameter und rechnet aus der Systemzone in kontinuierlicher Systemzeit. In der doppelten Stunde ergibt 02:30 den Wert 01:00 UTC und 02:59:59 den Wert 01:59:58. Die erste Lesart wäre 00:30 und 00:59:59, die zweite 01:30 und 01:59:59. Zeit in der fehlenden Stunde gibt keinen Fehler, das Ziel bleibt unverändert. Ein initiales Datum löst `CX_PARAMETER_INVALID_RANGE` aus. R/3 und S/4 stimmen überein. Besser `CONVERT DATE … INTO TIME STAMP` nehmen.",
+        "en": "`CL_ABAP_TSTMP=>SYSTEMTSTMP_SYST2UTC` has no zone parameter and converts from the system zone in continuous system time. In the repeated hour 02:30 gives 01:00 UTC and 02:59:59 gives 01:59:58. The first reading would be 00:30 and 00:59:59, the second 01:30 and 01:59:59. A time in the missing hour gives no error, the target stays unchanged. An initial date raises `CX_PARAMETER_INVALID_RANGE`. R/3 and S/4 agree. Better use `CONVERT DATE … INTO TIME STAMP`."
       },
       "because": [
         { "case": "he-doppelt-1", "variant": "ohne-offset" },
@@ -73,8 +73,8 @@
         "en": "UTC to local time"
       },
       "text": {
-        "de": "`CONVERT TIME STAMP` liefert Datum, Uhrzeit und Sommerzeitkennzeichen und setzt bei den Randfällen `sy-subrc`. 12 kommt bei Zeitstempel 0 oder ungültig (30.02., 15 Stellen) und bei UTC-Werten, deren Ortszeit über das Jahr 9999 hinausläuft, 8 bei unbekannter oder kleingeschriebener Zone, 4 bei leerer Zone (die Ziele enthalten dann die UTC-Werte). Das Kennzeichen trennt die doppelte Stunde: 00:59:59 UTC ergibt 02:59:59 mit `X`, 01:00:00 UTC ergibt 02:00:00 ohne. Der 29.02.2024 um 23:30 UTC wird zum 01.03. 00:30. R/3 und S/4 liefern in allen gemessenen Fällen dasselbe.",
-        "en": "`CONVERT TIME STAMP` returns date, time and the daylight saving flag and sets `sy-subrc` on the edge cases. 12 comes for time stamp 0 or invalid (30 Feb, 15 digits) and for UTC values whose local time runs past the year 9999, 8 for an unknown or lower-case zone, 4 for an empty zone (the targets then hold the UTC values). The flag separates the repeated hour: 00:59:59 UTC gives 02:59:59 with `X`, 01:00:00 UTC gives 02:00:00 without. 29 Feb 2024 23:30 UTC becomes 1 Mar 00:30. R/3 and S/4 return the same in every measured case."
+        "de": "`CONVERT TIME STAMP` liefert Datum, Uhrzeit und Sommerzeitkennzeichen und setzt bei Randfällen `sy-subrc`. 12 bei Zeitstempel 0 oder ungültig (30.02., 15 Stellen) und bei UTC-Werten, deren Ortszeit über das Jahr 9999 hinausläuft. 8 bei unbekannter oder kleingeschriebener Zone. 4 bei leerer Zone, die Ziele enthalten dann die UTC-Werte. Das Kennzeichen trennt die doppelte Stunde. 00:59:59 UTC ergibt 02:59:59 mit `X`, 01:00:00 UTC ergibt 02:00:00 ohne. Der 29.02.2024 um 23:30 UTC wird zum 01.03. 00:30. R/3 und S/4 liefern in allen gemessenen Fällen dasselbe.",
+        "en": "`CONVERT TIME STAMP` returns date, time and the daylight saving flag and sets `sy-subrc` on edge cases. 12 for time stamp 0 or invalid (30 Feb, 15 digits) and for UTC values whose local time runs past the year 9999. 8 for an unknown or lower-case zone. 4 for an empty zone, the targets then hold the UTC values. The flag separates the repeated hour. 00:59:59 UTC gives 02:59:59 with `X`, 01:00:00 UTC gives 02:00:00 without. 29 Feb 2024 23:30 UTC becomes 1 Mar 00:30. R/3 and S/4 return the same in every measured case."
       },
       "because": [
         { "case": "he-umschalt", "variant": "vor" },
@@ -96,8 +96,8 @@
         "en": "UTC (UTCLONG) to local time, S/4 only"
       },
       "text": {
-        "de": "`CONVERT UTCLONG` liefert wie `CONVERT TIME STAMP` Datum, Uhrzeit und Sommerzeitkennzeichen, auch am Umschaltmoment. Eine unbekannte oder kleingeschriebene Zone löst `CX_SY_CONVERSION_NO_DATE_TIME` aus. Zwei Ränder laufen ohne Fehler durch: ein initiales UTCLONG ergibt initiales Datum und initiale Zeit, eine leere Zone liefert die UTC-Werte. Gibt es nur auf S/4.",
-        "en": "`CONVERT UTCLONG` returns date, time and the daylight saving flag like `CONVERT TIME STAMP`, also at the switching moment. An unknown or lower-case zone raises `CX_SY_CONVERSION_NO_DATE_TIME`. Two edges pass without an error: an initial UTCLONG gives an initial date and time, an empty zone returns the UTC values. Exists on S/4 only."
+        "de": "`CONVERT UTCLONG` liefert wie `CONVERT TIME STAMP` Datum, Uhrzeit und Sommerzeitkennzeichen, auch am Umschaltmoment. Eine unbekannte oder kleingeschriebene Zone löst `CX_SY_CONVERSION_NO_DATE_TIME` aus. Zwei Ränder laufen ohne Fehler durch. Ein initiales UTCLONG ergibt initiales Datum und initiale Zeit, eine leere Zone liefert die UTC-Werte. Gibt es nur auf S/4.",
+        "en": "`CONVERT UTCLONG` returns date, time and the daylight saving flag like `CONVERT TIME STAMP`, also at the switching moment. An unknown or lower-case zone raises `CX_SY_CONVERSION_NO_DATE_TIME`. Two edges pass without an error. An initial UTCLONG gives an initial date and time, an empty zone returns the UTC values. Exists on S/4 only."
       },
       "because": [
         { "case": "he-umschalt", "variant": "vor" },
@@ -112,12 +112,12 @@
       "api": "cl_abap_tstmp_systemtstmp_utc2syst",
       "verdict": "meiden",
       "for": {
-        "de": "UTC nach Ortszeit (UTC nach Systemzeit)",
-        "en": "UTC to local time (UTC to system time)"
+        "de": "UTC nach Systemzeit",
+        "en": "UTC to system time"
       },
       "text": {
-        "de": "`CL_ABAP_TSTMP=>SYSTEMTSTMP_UTC2SYST` rechnet nur in die Systemzone (kein Zonenparameter) und in kontinuierlicher Systemzeit. In der doppelten Stunde weicht es vom Kalender ab: 00:30 UTC ergibt 02:15 statt 02:30, 01:30 UTC ergibt 02:45 statt 02:30. Dort unterscheiden sich auch R/3 und S/4: 00:59:59 UTC ergibt auf R/3 02:30:00, auf S/4 02:29:59, und 01:59:59 UTC ergibt 03:00:00 bzw. 02:59:59. Initiale und ungültige Zeitstempel lösen Ausnahmen aus. Besser `CONVERT TIME STAMP` nehmen.",
-        "en": "`CL_ABAP_TSTMP=>SYSTEMTSTMP_UTC2SYST` converts into the system zone only (no zone parameter) and in continuous system time. In the repeated hour it departs from the calendar: 00:30 UTC gives 02:15 instead of 02:30, 01:30 UTC gives 02:45 instead of 02:30. R/3 and S/4 differ there too: 00:59:59 UTC gives 02:30:00 on R/3 and 02:29:59 on S/4, and 01:59:59 UTC gives 03:00:00 and 02:59:59. Initial and invalid time stamps raise exceptions. Better use `CONVERT TIME STAMP`."
+        "de": "`CL_ABAP_TSTMP=>SYSTEMTSTMP_UTC2SYST` hat keinen Zonenparameter und rechnet in die Systemzone in kontinuierlicher Systemzeit. In der doppelten Stunde weicht es vom Kalender ab. 00:30 UTC ergibt 02:15 statt 02:30, 01:30 UTC ergibt 02:45 statt 02:30. Dort unterscheiden sich auch R/3 und S/4. 00:59:59 UTC ergibt auf R/3 02:30:00 und auf S/4 02:29:59, 01:59:59 UTC ergibt 03:00:00 und 02:59:59. Initiale und ungültige Zeitstempel lösen Ausnahmen aus. Besser `CONVERT TIME STAMP` nehmen.",
+        "en": "`CL_ABAP_TSTMP=>SYSTEMTSTMP_UTC2SYST` has no zone parameter and converts into the system zone in continuous system time. In the repeated hour it departs from the calendar. 00:30 UTC gives 02:15 instead of 02:30, 01:30 UTC gives 02:45 instead of 02:30. R/3 and S/4 differ there too. 00:59:59 UTC gives 02:30:00 on R/3 and 02:29:59 on S/4, and 01:59:59 UTC gives 03:00:00 and 02:59:59. Initial and invalid time stamps raise exceptions. Better use `CONVERT TIME STAMP`."
       },
       "because": [
         { "case": "he-doppelt-1", "variant": "sommerzeit" },
@@ -152,12 +152,12 @@
       "api": "string_template_timezone",
       "verdict": "mit-vorsicht",
       "for": {
-        "de": "Zeitstempel mit Zone als Text ausgeben (ISO)",
-        "en": "Output a time stamp with a zone as text (ISO)"
+        "de": "Zeitstempel mit Zone als ISO-Text ausgeben",
+        "en": "Output a time stamp with a zone as ISO text"
       },
       "text": {
-        "de": "`|{ ts TIMESTAMP = ISO TIMEZONE = zone }|` rechnet gültige Eingaben wie `CONVERT TIME STAMP` um, hat aber keinen Fehlerkanal. Eine unbekannte, kleingeschriebene oder mit Leerzeichen beginnende Zone wird als UTC gelesen, Zeitstempel 0 ergibt `0000-00-00T00:00:00`, und der 30.02. kommt als `2026-02-30T12:00:00` heraus. Der Text hat keinen Offset, die doppelte Stunde bleibt mehrdeutig. Eingaben vorher prüfen. R/3 und S/4 stimmen überein.",
-        "en": "`|{ ts TIMESTAMP = ISO TIMEZONE = zone }|` converts valid input like `CONVERT TIME STAMP` but has no error channel. An unknown, lower-case or blank-led zone is read as UTC, time stamp 0 gives `0000-00-00T00:00:00`, and 30 Feb comes out as `2026-02-30T12:00:00`. The text has no offset, so the repeated hour stays ambiguous. Check the input first. R/3 and S/4 agree."
+        "de": "`|{ ts TIMESTAMP = ISO TIMEZONE = zone }|` rechnet gültige Eingaben wie `CONVERT TIME STAMP` um und hat keinen Fehlerkanal. Eine unbekannte, kleingeschriebene oder mit Leerzeichen beginnende Zone wird als UTC gelesen, Zeitstempel 0 ergibt `0000-00-00T00:00:00`, und der 30.02. kommt als `2026-02-30T12:00:00` heraus. Der Text hat keinen Offset, die doppelte Stunde bleibt mehrdeutig. Eingaben vorher prüfen. R/3 und S/4 stimmen überein.",
+        "en": "`|{ ts TIMESTAMP = ISO TIMEZONE = zone }|` converts valid input like `CONVERT TIME STAMP` and has no error channel. An unknown, lower-case or blank-led zone is read as UTC, time stamp 0 gives `0000-00-00T00:00:00`, and 30 Feb comes out as `2026-02-30T12:00:00`. The text has no offset, so the repeated hour stays ambiguous. Check the input first. R/3 and S/4 agree."
       },
       "because": [
         { "case": "initial", "variant": "ts-0" },
@@ -176,8 +176,8 @@
         "en": "Current time of day, S/4 only"
       },
       "text": {
-        "de": "`CL_ABAP_CONTEXT_INFO=>GET_SYSTEM_TIME` liefert UTC, nicht die Zeit der Systemzone. Im selben Lauf stand 17:36:57 neben 18:37:19 der Benutzerzone (CET, Dezember). Für die Ortszeit muss man selbst umrechnen. Gibt es nur auf S/4.",
-        "en": "`CL_ABAP_CONTEXT_INFO=>GET_SYSTEM_TIME` returns UTC, not the time of the system zone. In the same run 17:36:57 stood next to 18:37:19 of the user zone (CET, December). For local time you have to convert yourself. Exists on S/4 only."
+        "de": "`CL_ABAP_CONTEXT_INFO=>GET_SYSTEM_TIME` liefert UTC. Im selben Lauf stand 17:36:57 neben 18:37:19 in der Benutzerzone CET, Dezember. Die Ortszeit muss man selbst umrechnen. Gibt es nur auf S/4.",
+        "en": "`CL_ABAP_CONTEXT_INFO=>GET_SYSTEM_TIME` returns UTC. In the same run 17:36:57 stood next to 18:37:19 in the user zone CET, December. Local time needs your own conversion. Exists on S/4 only."
       },
       "because": [
         { "case": "umgebung-jetzt", "variant": "jetzt" },
@@ -188,12 +188,12 @@
       "api": "tz_utc_systemclock",
       "verdict": "mit-vorsicht",
       "for": {
-        "de": "Aktuelle Zeit in UTC (Datum, Uhrzeit, Zeitstempel in einem Aufruf)",
-        "en": "Current time in UTC (date, time and time stamp in one call)"
+        "de": "Aktuelle Zeit in UTC in einem Aufruf",
+        "en": "Current time in UTC in one call"
       },
       "text": {
-        "de": "`TZ_UTC_SYSTEMCLOCK` liefert Datum, Uhrzeit und Zeitstempel in einem Aufruf, auf R/3 und S/4 im selben Aufbau. Auf S/4 lag die Zeit im selben Lauf eine Stunde hinter der lokalen Zeit (CET, Dezember). Der Baustein ist nicht freigegeben. Was `GET TIME STAMP FIELD` und `utclong_current( )` liefern, steht nicht in der Messung.",
-        "en": "`TZ_UTC_SYSTEMCLOCK` returns date, time and time stamp in one call, with the same layout on R/3 and S/4. On S/4 the time was one hour behind local time in the same run (CET, December). The function module is not released. What `GET TIME STAMP FIELD` and `utclong_current( )` return is not in the measurement."
+        "de": "`TZ_UTC_SYSTEMCLOCK` liefert Datum, Uhrzeit und Zeitstempel in einem Aufruf, auf R/3 und S/4 im selben Aufbau. Auf S/4 lag die Zeit im selben Lauf eine Stunde hinter der lokalen Zeit, CET im Dezember. Der Baustein ist nicht freigegeben. `GET TIME STAMP FIELD` und `utclong_current( )` sind nicht gemessen.",
+        "en": "`TZ_UTC_SYSTEMCLOCK` returns date, time and time stamp in one call, with the same layout on R/3 and S/4. On S/4 the time was one hour behind local time in the same run, CET in December. The function module is not released. `GET TIME STAMP FIELD` and `utclong_current( )` are not measured."
       },
       "because": [
         { "case": "umgebung-jetzt", "variant": "jetzt" }
@@ -207,8 +207,8 @@
         "en": "UTC to local time in Open SQL and CDS, S/4 only"
       },
       "text": {
-        "de": "`TSTMP_TO_DATS`, `TSTMP_TO_TIMS` und `TSTMP_TO_DST` stimmen bei gültiger Eingabe mit `CONVERT TIME STAMP` überein, auch am Umschaltmoment (Kennzeichen `X` um 00:59:59 UTC, leer um 01:00:00). Bei Zeitstempel 0, ungültigem Zeitstempel und unbekannter Zone löst `on_error = fail` eine Ausnahme aus, `set_to_null` liefert den Initialwert mit Nullkennzeichen. Die CDS-Funktionen liefern dort NULL. Anders als `CONVERT TIME STAMP` nehmen sie kleingeschriebene Zonen an und haben keinen Rückgabecode 4 für die leere Zone, sie liefern UTC.",
-        "en": "`TSTMP_TO_DATS`, `TSTMP_TO_TIMS` and `TSTMP_TO_DST` agree with `CONVERT TIME STAMP` on valid input, also at the switching moment (flag `X` at 00:59:59 UTC, blank at 01:00:00). For time stamp 0, an invalid time stamp and an unknown zone `on_error = fail` raises an exception, `set_to_null` returns the initial value with a null indicator. The CDS functions return NULL there. Unlike `CONVERT TIME STAMP` they accept lower-case zones and have no return code 4 for the empty zone, they return UTC."
+        "de": "`TSTMP_TO_DATS`, `TSTMP_TO_TIMS` und `TSTMP_TO_DST` stimmen bei gültiger Eingabe mit `CONVERT TIME STAMP` überein, auch am Umschaltmoment. Das Kennzeichen ist `X` um 00:59:59 UTC und leer um 01:00:00. Bei Zeitstempel 0, ungültigem Zeitstempel und unbekannter Zone löst `on_error = fail` eine Ausnahme aus, `set_to_null` liefert den Initialwert mit Nullkennzeichen. Die CDS-Funktionen liefern dort NULL. Kleingeschriebene Zonen nehmen sie an. Einen Rückgabecode 4 für die leere Zone gibt es nicht, sie liefern UTC.",
+        "en": "`TSTMP_TO_DATS`, `TSTMP_TO_TIMS` and `TSTMP_TO_DST` agree with `CONVERT TIME STAMP` on valid input, also at the switching moment. The flag is `X` at 00:59:59 UTC and blank at 01:00:00. For time stamp 0, an invalid time stamp and an unknown zone `on_error = fail` raises an exception, `set_to_null` returns the initial value with a null indicator. The CDS functions return NULL there. They accept lower-case zones. There is no return code 4 for the empty zone, they return UTC."
       },
       "because": [
         { "case": "he-umschalt", "variant": "vor" },
@@ -228,8 +228,8 @@
         "en": "Local time to UTC in Open SQL and CDS, S/4 only"
       },
       "text": {
-        "de": "`DATS_TIMS_TO_TSTMP` meldet die fehlende Stunde nicht. 02:30 am Umstellungstag wird still zu 01:30 UTC (Winterzeit-Lesart), ABAP meldet dort 12. In der doppelten Stunde gilt immer die erste Lesart, die Funktion hat kein Sommerzeitkennzeichen. Initiales oder ungültiges Datum löst bei `fail` eine Ausnahme aus, bei `set_to_null` entsteht NULL. Kleingeschriebene Zonen werden angenommen. Die CDS-Funktion liefert dieselben Werte. Fehlende und doppelte Stunde vorher in ABAP ausschließen.",
-        "en": "`DATS_TIMS_TO_TSTMP` does not report the missing hour. 02:30 on the switch day silently becomes 01:30 UTC (winter time reading), where ABAP gives 12. In the repeated hour the first reading always applies, the function has no daylight saving flag. An initial or invalid date raises an exception with `fail` and gives NULL with `set_to_null`. Lower-case zones are accepted. The CDS function returns the same values. Rule out the missing and the repeated hour in ABAP first."
+        "de": "`DATS_TIMS_TO_TSTMP` meldet die fehlende Stunde nicht. 02:30 am Umstellungstag ergibt 01:30 UTC, die Winterzeit-Lesart. ABAP meldet dort 12. In der doppelten Stunde gilt immer die erste Lesart, die Funktion hat kein Sommerzeitkennzeichen. Initiales oder ungültiges Datum löst bei `fail` eine Ausnahme aus und ergibt bei `set_to_null` NULL. Kleingeschriebene Zonen werden angenommen. Die CDS-Funktion liefert dieselben Werte. Fehlende und doppelte Stunde vorher in ABAP ausschließen.",
+        "en": "`DATS_TIMS_TO_TSTMP` does not report the missing hour. 02:30 on the switch day gives 01:30 UTC, the winter time reading. ABAP gives 12 there. In the repeated hour the first reading always applies, the function has no daylight saving flag. An initial or invalid date raises an exception with `fail` and gives NULL with `set_to_null`. Lower-case zones are accepted. The CDS function returns the same values. Rule out the missing and the repeated hour in ABAP first."
       },
       "because": [
         { "case": "fr-luecke", "variant": "ortszeit" },
@@ -248,8 +248,8 @@
         "en": "Native HANA conversion (`LOCALTOUTC`, `UTCTOLOCAL`) with source `'platform'`, S/4 only"
       },
       "text": {
-        "de": "Mit `'platform'` rechnet HANA nach den Zonendaten der Datenbank statt nach den SAP-Tabellen und weicht von ABAP ab. In der doppelten Stunde ergibt 02:30 den Wert 01:30 UTC (ABAP ohne Kennzeichen: 00:30), 27.10.1996 02:59:59 ergibt 01:59:59 statt 00:59:59, und `UTCTOLOCAL` liefert für den 15.07.1985 12:00 UTC 14:00 statt 13:00. Bei den Zonennamen gilt `'GMT'` nur mit `'platform'`, Kleinschreibung und `'UTC+1'` nur mit `'sap'`. Mit `'sap'` stimmen gültige Werte mit ABAP ohne Kennzeichen überein, nur die fehlende Stunde wird still verschoben, und Fehler sind Ausnahmen. Muss das Ergebnis zu ABAP passen, `'sap'` nehmen.",
-        "en": "With `'platform'` HANA converts by the time zone data of the database instead of the SAP tables and departs from ABAP. In the repeated hour 02:30 gives 01:30 UTC (ABAP without a flag: 00:30), 27 Oct 1996 02:59:59 gives 01:59:59 instead of 00:59:59, and `UTCTOLOCAL` returns 14:00 instead of 13:00 for 15 Jul 1985 12:00 UTC. For zone names `'GMT'` is valid only with `'platform'`, lower case and `'UTC+1'` only with `'sap'`. With `'sap'` valid values agree with ABAP without a flag, only the missing hour is silently shifted, and errors are exceptions. If the result must match ABAP, use `'sap'`."
+        "de": "Mit `'platform'` rechnet HANA nach den Zonendaten der Datenbank und liefert andere Werte als ABAP. In der doppelten Stunde ergibt 02:30 den Wert 01:30 UTC (ABAP ohne Kennzeichen: 00:30), 27.10.1996 02:59:59 ergibt 01:59:59 statt 00:59:59, und `UTCTOLOCAL` liefert für den 15.07.1985 12:00 UTC 14:00 statt 13:00. Bei den Zonennamen gilt `'GMT'` nur mit `'platform'`, Kleinschreibung und `'UTC+1'` nur mit `'sap'`. Mit `'sap'` stimmen gültige Werte mit ABAP ohne Kennzeichen überein, die fehlende Stunde wird verschoben, und Fehler sind Ausnahmen. Muss das Ergebnis zu ABAP passen, `'sap'` nehmen.",
+        "en": "With `'platform'` HANA converts by the time zone data of the database and returns other values than ABAP. In the repeated hour 02:30 gives 01:30 UTC (ABAP without a flag: 00:30), 27 Oct 1996 02:59:59 gives 01:59:59 instead of 00:59:59, and `UTCTOLOCAL` returns 14:00 instead of 13:00 for 15 Jul 1985 12:00 UTC. For zone names `'GMT'` is valid only with `'platform'`, lower case and `'UTC+1'` only with `'sap'`. With `'sap'` valid values agree with ABAP without a flag, the missing hour is shifted, and errors are exceptions. If the result must match ABAP, use `'sap'`."
       },
       "because": [
         { "case": "he-doppelt-1", "variant": "ohne-offset" },
@@ -265,15 +265,15 @@
     {
       "api": "get_time_stamp",
       "reason": {
-        "de": "Der Wert hängt vom Zeitpunkt des Laufs ab. Die Messung hält nur fest, dass das Feld gefüllt wird (14 Stellen); welche Zeit darin steht, zeigt sie nicht.",
-        "en": "The value depends on the moment of the run. The measurement records only that the field is set (14 digits); which time it holds, it does not show."
+        "de": "Der Wert hängt vom Zeitpunkt des Laufs ab. Gemessen ist nur, dass das Feld gefüllt wird, mit 14 Stellen. Welche Zeit darin steht, ist nicht gemessen.",
+        "en": "The value depends on the moment of the run. Only the fact that the field is set is measured, with 14 digits. Which time it holds is not measured."
       }
     },
     {
       "api": "utclong_current",
       "reason": {
-        "de": "Der Wert hängt vom Zeitpunkt des Laufs ab. Die Messung hält nur fest, dass das Feld gefüllt wird (27 Zeichen); welche Zeit darin steht, zeigt sie nicht.",
-        "en": "The value depends on the moment of the run. The measurement records only that the field is set (27 characters); which time it holds, it does not show."
+        "de": "Der Wert hängt vom Zeitpunkt des Laufs ab. Gemessen ist nur, dass das Feld gefüllt wird, mit 27 Zeichen. Welche Zeit darin steht, ist nicht gemessen.",
+        "en": "The value depends on the moment of the run. Only the fact that the field is set is measured, with 27 characters. Which time it holds is not measured."
       }
     }
   ]

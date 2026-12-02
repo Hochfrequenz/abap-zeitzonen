@@ -103,12 +103,12 @@ export const T = {
   homeTitle: { de: 'Zeitstempel umrechnen: Einstieg', en: 'Convert time stamp: initial screen' },
   purposeTitle: { de: 'Inhalt', en: 'Scope' },
   purposeLead: {
-    de: 'Alle SAP-APIs zum Umrechnen zwischen MEZ/MESZ und UTC, nebeneinander gemessen. Dazu gehören ABAP-Anweisungen, Funktionsbausteine und Methoden.',
-    en: 'All SAP APIs that convert between CET/CEST and UTC, measured side by side. That includes ABAP statements, function modules and methods.',
+    de: 'Alle SAP-APIs zum Umrechnen zwischen MEZ/MESZ und UTC, nebeneinander gemessen.',
+    en: 'All SAP APIs that convert between CET/CEST and UTC, measured side by side.',
   },
   purposeDst: {
-    de: 'Im Mittelpunkt stehen die Randfälle: die fehlende Stunde im März, die doppelte im Oktober, Tages- und Jahreswechsel, Schalttage, Initialwerte und ungültige Eingaben. Je nach API kommt ein anderes Ergebnis, ein `sy-subrc`, eine Ausnahme oder ein Kurzdump.',
-    en: 'Most of it is edge cases: the missing hour in March, the repeated one in October, day and year changes, leap days, initial values, invalid input. Depending on the API you get a different result, a `sy-subrc`, an exception or a short dump.',
+    de: 'Randfälle: die fehlende Stunde im März, die doppelte im Oktober, Jahreswechsel, Schalttage, Initialwerte, ungültige Eingaben. Mögliche Ergebnisse: ein anderer Wert, `sy-subrc`, eine Ausnahme oder ein Kurzdump.',
+    en: 'Edge cases: the missing hour in March, the repeated one in October, year changes, leap days, initial values, invalid input. Possible outcomes: a different value, `sy-subrc`, an exception or a short dump.',
   },
   purposeMeasured: {
     de: 'Gemessen: {0} APIs, {1} Fälle und Varianten, auf {2}.',
@@ -140,8 +140,8 @@ export const T = {
     en: 'Value help (F4): opens the list of named cases. A case puts its example into the instant field and executes. Esc closes the list.',
   },
   helpExecute: {
-    de: 'Ausführen (F8 oder Enter im Zeitpunktfeld): zeigt für jede API, was sie zum eingegebenen Zeitpunkt liefert.',
-    en: 'Execute (F8 or Enter in the instant field): shows what each API returns for the instant entered.',
+    de: 'Ausführen (F8 oder Enter im Zeitpunktfeld): Ergebnis jeder API für den Zeitpunkt.',
+    en: 'Execute (F8 or Enter in the instant field): result of every API for the instant.',
   },
   valueHelpTitle: { de: 'Fälle auswählen (Wertehilfe)', en: 'Choose a case (value help)' },
   valueHelpIntro: {
@@ -163,12 +163,12 @@ export const T = {
   apiOverviewTitle: { de: 'APIs: Übersicht', en: 'APIs: overview' },
   caseOverviewTitle: { de: 'Fälle: Übersicht', en: 'Cases: overview' },
   apiOverviewIntro: {
-    de: 'Alle gemessenen APIs, nach Art gruppiert. Die Empfehlung ist eine Einschätzung und stützt sich auf gemessene Fälle.',
-    en: 'All measured APIs, grouped by kind. The recommendation is a judgement call based on measured cases.',
+    de: 'Alle gemessenen APIs nach Art. Die Empfehlung ist eine Einschätzung auf Basis gemessener Fälle.',
+    en: 'All measured APIs by kind. The recommendation is a judgement based on measured cases.',
   },
   caseOverviewIntro: {
-    de: 'Deutsche Zeitpunkte aus 2026 und dem Schaltjahr 2024: normale Tage, die Umstellungstage mit fehlender und doppelter Stunde, Tages- und Jahreswechsel. Dazu historische Stichproben vor 1996, Kalenderränder, ungültige und initiale Eingaben, Zonenangaben und Abfragen der Umgebung. Jeder Fall hat eine oder mehrere Varianten.',
-    en: 'German instants from 2026 and the leap year 2024: ordinary days, the switch days with the missing and the repeated hour, day and year changes. Also historic samples before 1996, calendar edges, invalid and initial input, time zone arguments and queries of the environment. Every case has one or more variants.',
+    de: 'Deutsche Zeitpunkte aus 2026 und dem Schaltjahr 2024, dazu historische Stichproben, Kalenderränder, ungültige und initiale Eingaben, Zonenangaben und Umgebungsabfragen. Jeder Fall hat eine oder mehrere Varianten.',
+    en: 'German instants from 2026 and the leap year 2024, plus historic samples, calendar edges, invalid and initial input, time zone arguments and environment queries. Every case has one or more variants.',
   },
   noApis: { de: 'Noch keine API gemessen.', en: 'No API measured yet.' },
   notMeasuredHeading: { de: 'Bekannt, nicht gemessen', en: 'Known, not measured' },
@@ -192,7 +192,7 @@ export const T = {
   apiAttributes: { de: 'Eigenschaften', en: 'Attributes' },
   apiPackage: { de: 'Paket', en: 'Package' },
   apiCall: { de: 'Aufruf', en: 'Call' },
-  apiCallExample: { de: 'Beispiel aus dem Fall „{0}“. Die anderen Fälle setzen nur andere Eingabewerte ein.', en: 'Example from the case "{0}". The other cases just use other input values.' },
+  apiCallExample: { de: 'Beispiel aus dem Fall „{0}“. Die anderen Fälle haben andere Eingabewerte.', en: 'Example from the case "{0}". The other cases have other input values.' },
   apiMatrix: { de: 'Ergebnisse je Fall', en: 'Results per case' },
   apiRecommendation: { de: 'Empfehlung', en: 'Recommendation' },
   apiRecommendationFor: { de: 'Für', en: 'For' },
@@ -213,8 +213,8 @@ export const T = {
   inputUtc: { de: 'UTC', en: 'UTC' },
   inputRaw: { de: 'Rohwert {0}', en: 'Raw value {0}' },
   caseNoApis: {
-    de: 'Zu diesem Fall gibt es noch keine Messung. Jede Variante ist nicht gemessen.',
-    en: 'No measurement for this case yet. Every variant is not measured.',
+    de: 'Noch keine Messung zu diesem Fall.',
+    en: 'No measurement for this case yet.',
   },
 
   // Cells
@@ -224,8 +224,8 @@ export const T = {
   // Answer boxes on the home page
   answersTitle: { de: 'Kurz beantwortet', en: 'Short answers' },
   answersIntro: {
-    de: 'Die Antworten beruhen auf den Messungen auf R/3 und S/4. Die Links unter dem Code führen zu den Belegen.',
-    en: 'Based on the measurements on R/3 and S/4. The links under the code lead to the evidence.',
+    de: 'Gemessen auf R/3 und S/4. Belege unter dem Code.',
+    en: 'Measured on R/3 and S/4. Evidence under the code.',
   },
   answerSnippet: { de: 'ABAP-Beispiel: {0}', en: 'ABAP example: {0}' },
   answerCopy: { de: 'Kopieren', en: 'Copy' },
@@ -234,8 +234,8 @@ export const T = {
   answerEvidence: { de: 'Belege', en: 'Evidence' },
   answerApiPages: { de: 'APIs', en: 'APIs' },
   legendValues: {
-    de: 'Werte wie `40404040404040` schreibt die Messung vor jedem Aufruf in die Ausgabeparameter (Sentinel). Steht so ein Wert im Ergebnis, hat die API den Parameter nicht gesetzt. „unverändert“ listet die Parameter, die ihren Startwert behalten haben.',
-    en: 'Values like `40404040404040` are written into the output parameters before every call (sentinel). If one shows up in a result, the API never set that parameter. "Unchanged" lists the parameters that kept their start value.',
+    de: 'Vor jedem Aufruf schreibt die Messung einen Sentinel wie `40404040404040` in die Ausgabeparameter. Steht er im Ergebnis, hat die API den Parameter nicht gesetzt. „unverändert“ listet diese Parameter.',
+    en: 'Before every call the measurement writes a sentinel like `40404040404040` into the output parameters. If it shows up in a result, the API did not set that parameter. "Unchanged" lists these parameters.',
   },
   metaHome: {
     de: 'ABAP-Beispiele für Ortszeit nach UTC und zurück, mit fehlender und doppelter Stunde, gemessen auf R/3 und S/4.',
@@ -254,8 +254,8 @@ export const T = {
     en: '{0} of {1} case variants do not fit this API and are hidden. It does not take that kind of input, e.g. local time instead of a time stamp.',
   },
   deviatesLegend: {
-    de: '≠ Das Ergebnis weicht von dem ab, was die Mehrheit vergleichbarer APIs für dieselbe Eingabe liefert. Verglichen werden nur Umrechnungs-APIs, die auf die Eingabe reagieren, und nur Fälle mit echten Zeitpunkten und Umschaltungen. Ungültige und initiale Eingaben, Zonen, Randwerte und Umgebung zählen nicht. Gibt es keine klare Mehrheit oder weniger als drei APIs, wird nichts markiert.',
-    en: '≠ The result differs from what the majority of comparable APIs return for the same input. Only conversion APIs that react to the input are compared, and only cases with real instants and switches. Invalid and initial input, zones, edge values and environment do not count. With no clear majority or fewer than three APIs nothing is marked.',
+    de: '≠ Das Ergebnis weicht von der Mehrheit vergleichbarer APIs für dieselbe Eingabe ab. Verglichen werden Umrechnungs-APIs, die auf die Eingabe reagieren, an echten Zeitpunkten und Umschaltungen. Ungültige und initiale Eingaben, Zonen, Randwerte und Umgebung zählen nicht. Ohne klare Mehrheit oder mit weniger als drei APIs wird nichts markiert.',
+    en: '≠ The result differs from the majority of comparable APIs for the same input. Conversion APIs that react to the input are compared, on real instants and switches. Invalid and initial input, zones, edge values and environment do not count. With no clear majority or fewer than three APIs nothing is marked.',
   },
   listOf: { de: 'Liste: {0}', en: 'List: {0}' },
   measuredOn: { de: 'Gemessen auf', en: 'Measured on' },
@@ -267,12 +267,12 @@ export const T = {
   // Measurement page
   measTitle: { de: 'System: Wie gemessen wird', en: 'System: how it is measured' },
   measIntro: {
-    de: 'Alle Messwerte stammen aus dem veröffentlichten Messpaket (ABAP, abapGit-Format) im Verzeichnis `src/` des Repositorys. Auf dem eigenen System liefert es eine vergleichbare JSON-Datei. Pro Lauf werden nur Produkt, Release, Kernel, Datenbank, Messdatum und die drei Umgebungseinstellungen veröffentlicht.',
-    en: 'All measured values come from the published measurement package (ABAP, abapGit format) in the directory `src/` of the repository. On your own system it produces a comparable JSON file. Per run only product, release, kernel, database, date and the three environment settings are published.',
+    de: 'Die Messwerte stammen aus dem Messpaket in `src/`, ABAP im abapGit-Format. Auf dem eigenen System liefert es eine vergleichbare JSON-Datei. Veröffentlicht wird je Lauf Produkt, Release, Kernel, Datenbank, Messdatum und drei Umgebungseinstellungen.',
+    en: 'The measured values come from the measurement package in `src/`, ABAP in abapGit format. On your own system it produces a comparable JSON file. Per run the site publishes product, release, kernel, database, date and three environment settings.',
   },
   measIntroNone: {
-    de: 'Gemessen wird mit dem Messpaket (ABAP, abapGit-Format) im Verzeichnis `src/` des Repositorys, auf einem R/3- und einem S/4-System. Pro Lauf kommen nur Produkt, Release, Kernel, Datenbank, Messdatum und drei Umgebungseinstellungen auf die Seite. Das sind die Systemzeitzone (`TTZCU`), die Zeitzone des messenden Benutzers (`sy-zonlo`) und der Profilparameter `zdate/DSTswitch_contloctime`.',
-    en: 'Measuring will use the measurement package (ABAP, abapGit format) in the directory `src/` of the repository, on an R/3 and an S/4 system. Per run only product, release, kernel, database, date and three environment settings will go on the site. These are the system time zone (`TTZCU`), the time zone of the measuring user (`sy-zonlo`) and the profile parameter `zdate/DSTswitch_contloctime`.',
+    de: 'Gemessen wird mit dem Messpaket in `src/`, ABAP im abapGit-Format, auf einem R/3- und einem S/4-System. Je Lauf kommen Produkt, Release, Kernel, Datenbank, Messdatum und drei Umgebungseinstellungen auf die Seite. Das sind die Systemzeitzone (`TTZCU`), die Zeitzone des messenden Benutzers (`sy-zonlo`) und der Profilparameter `zdate/DSTswitch_contloctime`.',
+    en: 'Measuring uses the measurement package in `src/`, ABAP in abapGit format, on an R/3 and an S/4 system. Per run the site shows product, release, kernel, database, date and three environment settings. These are the system time zone (`TTZCU`), the time zone of the measuring user (`sy-zonlo`) and the profile parameter `zdate/DSTswitch_contloctime`.',
   },
   measNone: {
     de: 'Noch kein Messlauf. Die API-Übersicht ist leer und jeder Fall zeigt „nicht gemessen“.',
@@ -289,8 +289,8 @@ export const T = {
   measDstParam: { de: 'Profilparameter `zdate/DSTswitch_contloctime`', en: 'Profile parameter `zdate/DSTswitch_contloctime`' },
   measHowHeading: { de: 'So wurde gemessen', en: 'How it was measured' },
   measHow: {
-    de: 'Jeder Aufruf läuft per `CALL FUNCTION … DESTINATION \'NONE\'` in einer eigenen RFC-Sitzung. Ein Kurzdump trifft damit nur diesen einen Messwert. Nach jedem Aufruf wird die Verbindung geschlossen (Konstante `close_per` im Läufer), damit keine API den Zustand einer anderen erbt. Die Varianten laufen immer in der Reihenfolge der Katalogquelle. Vor jedem Aufruf bekommt jeder Ausgabeparameter einen Sentinel, einen gültigen Wert seines Typs. Behält er ihn, hat die API den Parameter nicht angefasst und er gilt als unverändert. Ein Lauf besteht aus Teilen (`ZCL_TZM_RUN_1` bis `_6`). Jeder Teil trägt eine in ABAP berechnete SHA-256-Prüfsumme über seine Ergebnisse, die beim Import geprüft wird. Das Paket schreibt nur in die eigene Tabelle `ZTZM_ONE` auf S/4 und ruft `TZON_SYS_DEFAULT` nie auf.',
-    en: 'Every call runs in an RFC session of its own via `CALL FUNCTION … DESTINATION \'NONE\'`. A short dump therefore hits only that one measurement. The connection is closed after every call (constant `close_per` in the runner), so no API inherits state from another. The variants always run in the order of the catalogue source. Before each call every output parameter gets a sentinel, a valid value of its type. If it keeps it, the API did not touch the parameter and it counts as unchanged. A run consists of parts (`ZCL_TZM_RUN_1` to `_6`). Each part carries a SHA-256 digest over its results, computed in ABAP and checked on import. The package only writes to its own table `ZTZM_ONE` on S/4 and never calls `TZON_SYS_DEFAULT`.',
+    de: 'Jeder Aufruf läuft per `CALL FUNCTION … DESTINATION \'NONE\'` in einer eigenen RFC-Sitzung. Ein Kurzdump trifft damit nur diesen einen Messwert. Danach wird die Verbindung geschlossen, Konstante `close_per` im Läufer. So erbt keine API den Zustand einer anderen. Die Varianten laufen in der Reihenfolge der Katalogquelle. Vor jedem Aufruf bekommt jeder Ausgabeparameter einen Sentinel, einen gültigen Wert seines Typs. Behält er ihn, hat die API den Parameter nicht angefasst, er gilt als unverändert. Ein Lauf besteht aus Teilen, `ZCL_TZM_RUN_1` bis `_6`. Jeder Teil trägt eine in ABAP berechnete SHA-256-Prüfsumme über seine Ergebnisse, die beim Import geprüft wird. Das Paket schreibt nur in die eigene Tabelle `ZTZM_ONE` auf S/4 und ruft `TZON_SYS_DEFAULT` nie auf.',
+    en: 'Every call runs in an RFC session of its own via `CALL FUNCTION … DESTINATION \'NONE\'`. A short dump therefore hits only that one measurement. The connection is closed afterwards, constant `close_per` in the runner. So no API inherits state from another. The variants run in the order of the catalogue source. Before each call every output parameter gets a sentinel, a valid value of its type. If it keeps it, the API did not touch the parameter, it counts as unchanged. A run consists of parts, `ZCL_TZM_RUN_1` to `_6`. Each part carries a SHA-256 digest over its results, computed in ABAP and checked on import. The package only writes to its own table `ZTZM_ONE` on S/4 and never calls `TZON_SYS_DEFAULT`.',
   },
   measPackage: { de: 'Das Messpaket im Repository', en: 'The measurement package in the repository' },
   measData: { de: 'Die zusammengeführten Daten als eine Datei:', en: 'The merged data as one file:' },
@@ -298,15 +298,15 @@ export const T = {
   // Misconceptions page
   miscTitle: { de: 'Hilfe: Missverständnisse', en: 'Help: misconceptions' },
   miscIntro: {
-    de: 'Bekannte Fallen beim Umrechnen zwischen deutscher Zeit und UTC in ABAP. Sie stammen aus der Dokumentation und aus Community-Recherche. Als gemessen gelten sie erst, wenn ein Fall sie misst. Passende Fälle sind verlinkt. SAP-Hinweise stehen nur mit Nummer da.',
-    en: 'Known traps when converting between German time and UTC in ABAP. They come from the documentation and from community research. They count as measured only once a case measures them. Matching cases are linked. SAP Notes are cited by number only.',
+    de: 'Bekannte Fallen beim Umrechnen zwischen deutscher Zeit und UTC in ABAP, aus Dokumentation und Community. Gemessen sind sie erst, wenn ein Fall sie misst. Passende Fälle sind verlinkt. SAP-Hinweise stehen nur mit Nummer da.',
+    en: 'Known traps when converting between German time and UTC in ABAP, from documentation and community. They are measured only once a case measures them. Matching cases are linked. SAP Notes are cited by number only.',
   },
   miscContext: { de: 'Betrifft', en: 'Applies to' },
   miscCases: { de: 'Passender Fall', en: 'Matching case' },
   keysHeading: { de: 'Tastenbelegung', en: 'Key bindings' },
   keysIntro: {
-    de: 'Die Knöpfe auf der Seite gehen immer, die Tasten sind eine Abkürzung. Der Browser nimmt sich manche Tasten selbst (F12 öffnet oft die Entwicklerwerkzeuge, F3 ist „Weitersuchen“, F1 die Browserhilfe). Auf dem Mac liegen die F-Tasten oft hinter Fn.',
-    en: 'The buttons on the page always work, the keys are a shortcut. The browser keeps some keys for itself (F12 often opens the developer tools, F3 is "find next", F1 the browser help). On a Mac the function keys often need Fn.',
+    de: 'Die Knöpfe auf der Seite funktionieren immer, die Tasten sind Abkürzungen. Manche Tasten behält der Browser: F12 öffnet oft die Entwicklerwerkzeuge, F3 ist „Weitersuchen“, F1 die Browserhilfe. Auf dem Mac liegen die F-Tasten oft hinter Fn.',
+    en: 'The buttons on the page always work, the keys are shortcuts. The browser keeps some keys: F12 often opens the developer tools, F3 is "find next", F1 the browser help. On a Mac the function keys often need Fn.',
   },
   colKey: { de: 'Taste', en: 'Key' },
   colFunction: { de: 'Funktion', en: 'Function' },
@@ -380,7 +380,7 @@ export const KEY_BINDINGS = [
   { key: 'F3', fn: { de: 'Zurück', en: 'Back' }, where: { de: 'jede Seite außer der Startseite', en: 'every page except the home page' } },
   { key: 'Shift+F3', fn: { de: 'Beenden (zur Startseite)', en: 'Exit (to the home page)' }, where: EVERY },
   { key: 'F12', fn: { de: 'Abbrechen (auf der Startseite: Eingabe leeren)', en: 'Cancel (on the home page: clear the input)' }, where: EVERY },
-  { key: 'Esc', fn: { de: 'wie F12; schließt zuerst einen offenen Dialog oder das Menü', en: 'like F12; closes an open dialog or the menu first' }, where: EVERY },
+  { key: 'Esc', fn: { de: 'Wie F12. Schließt zuerst einen offenen Dialog oder das Menü', en: 'Like F12. Closes an open dialog or the menu first' }, where: EVERY },
 ];
 
 // Content of the misconceptions page (design, appendix B). `context` names
@@ -394,8 +394,8 @@ export const MISCONCEPTIONS = [
       en: '`CL_ABAP_TSTMP=>SYSTEMTSTMP_SYST2UTC`, `SYSTEMTSTMP_UTC2SYST`, `SYSTEMTSTMP_LOC2SYST` with a local time in the repeated hour, e.g. 25 Oct 2026 02:30',
     },
     body: {
-      de: 'Diese Methoden rechnen in „kontinuierlicher Systemzeit“. In der doppelten Stunde läuft die SAP-Uhr dabei mit halber Geschwindigkeit (SAP-Hinweis 7417, Profilparameter `zdate/DSTswitch_contloctime`). Aus 02:30 wird 02:15.',
-      en: 'These methods work in “continuous system time”. In the repeated hour the SAP clock runs at half speed (SAP Note 7417, profile parameter `zdate/DSTswitch_contloctime`). 02:30 becomes 02:15.',
+      de: 'Diese Methoden rechnen in „kontinuierlicher Systemzeit“. In der doppelten Stunde läuft die SAP-Uhr mit halber Geschwindigkeit, siehe SAP-Hinweis 7417 und Profilparameter `zdate/DSTswitch_contloctime`. Aus 02:30 wird 02:15.',
+      en: 'These methods work in “continuous system time”. In the repeated hour the SAP clock runs at half speed, see SAP Note 7417 and profile parameter `zdate/DSTswitch_contloctime`. 02:30 becomes 02:15.',
     },
     cases: ['he-doppelt-1', 'he-doppelt-2'],
   },
@@ -430,8 +430,8 @@ export const MISCONCEPTIONS = [
       en: '`CONVERT DATE d TIME t INTO TIME STAMP ts TIME ZONE tz`',
     },
     body: {
-      de: 'Das ist die Quellzone, also die Zone, in der Datum und Uhrzeit gelesen werden. Das Ergebnis ist immer UTC.',
-      en: 'It is the source zone, the zone in which date and time are read. The result is always UTC.',
+      de: 'Es ist die Quellzone. In ihr werden Datum und Uhrzeit gelesen. Das Ergebnis ist immer UTC.',
+      en: 'It is the source zone. Date and time are read in it. The result is always UTC.',
     },
     cases: ['winter'],
   },
@@ -466,8 +466,8 @@ export const MISCONCEPTIONS = [
       en: 'Zones `GMTUK` and `\'UTC+1\'` in `CONVERT` and the function modules',
     },
     body: {
-      de: 'Manche Systeme hatten falsche Regeldaten, zum Beispiel für `GMTUK` (per SAP-Hinweis behoben). Und `\'UTC+1\'` statt `\'CET\'` kennt keine Sommerzeit.',
-      en: 'Some systems had wrong rule data, for example for `GMTUK` (fixed by an SAP Note). And `\'UTC+1\'` instead of `\'CET\'` knows no summer time.',
+      de: 'Manche Systeme hatten falsche Regeldaten, zum Beispiel für `GMTUK`. Ein SAP-Hinweis hat das behoben. `\'UTC+1\'` kennt keine Sommerzeit.',
+      en: 'Some systems had wrong rule data, for example for `GMTUK`. An SAP Note fixed that. `\'UTC+1\'` knows no summer time.',
     },
     cases: ['zone'],
   },

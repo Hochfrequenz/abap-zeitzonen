@@ -1249,8 +1249,8 @@
         ]
       },
       "note": {
-        "de": "Aktuelle Ortszeit eines Landes (hier DE). Die Zone kommt aus den Tabellen TTZ5*. Den Versatz rechnet der Baustein selbst aus, ohne CONVERT.",
-        "en": "Current local time of a country (here DE). The zone comes from the TTZ5* tables. The module works out the offset itself, without CONVERT."
+        "de": "Aktuelle Ortszeit eines Landes, hier DE. Die Zone kommt aus den Tabellen TTZ5*. Den Versatz rechnet der Baustein selbst aus, ohne CONVERT.",
+        "en": "Current local time of a country, here DE. The zone comes from the TTZ5* tables. The module works out the offset itself, without CONVERT."
       }
     },
     {
@@ -1326,8 +1326,8 @@
         ]
       },
       "note": {
-        "de": "Zeitzone eines Landes (hier DE), ohne Zeitangabe. Die Umgebungsvariante ist nur der Anlass für den Aufruf.",
-        "en": "Time zone of a country (here DE), no time given. The environment variant is only there to trigger the call."
+        "de": "Zeitzone eines Landes, hier DE. Es gibt keine Zeitangabe. Der Aufruf kommt aus der Umgebungsvariante.",
+        "en": "Time zone of a country, here DE. There is no time. The call comes from the environment variant."
       }
     },
     {
@@ -1355,8 +1355,8 @@
         ]
       },
       "note": {
-        "de": "Zeitzone eines Landes (hier DE), ohne Region und Postleitzahl. Die Umgebungsvariante ist nur der Anlass für den Aufruf.",
-        "en": "Time zone of a country (here DE), without region and zip code. The environment variant is only there to trigger the call."
+        "de": "Zeitzone eines Landes, hier DE, ohne Region und Postleitzahl. Der Aufruf kommt aus der Umgebungsvariante.",
+        "en": "Time zone of a country, here DE, without region and zip code. The call comes from the environment variant."
       }
     },
     {
@@ -1408,8 +1408,8 @@
         ]
       },
       "note": {
-        "de": "Sucht die SAP-Zone zur Zeitzone des Betriebssystems auf dem Applikationsserver. Der Baustein warnt selbst, dass das Ergebnis oft nicht eindeutig ist.",
-        "en": "Looks up the SAP zone for the time zone of the operating system on the application server. The module itself warns that the result is often ambiguous."
+        "de": "Sucht die SAP-Zone zur Zeitzone des Betriebssystems auf dem Applikationsserver. Das Ergebnis ist oft nicht eindeutig, das sagt der Baustein selbst.",
+        "en": "Looks up the SAP zone for the time zone of the operating system on the application server. The result is often ambiguous, as the module itself says."
       }
     },
     {
@@ -1453,8 +1453,8 @@
         ]
       },
       "note": {
-        "de": "Die Sitzungszone steht im globalen Speicher der Funktionsgruppe und wird hier nicht gesetzt. Liegt die Eingabe in der Lücke der Umstellung, rechnet der Baustein mit dem Folgetag und setzt die Kennung.",
-        "en": "The session zone lives in the global memory of the function group and is not set here. If the input falls into the gap of the switch, the module uses the next day and sets the indicator."
+        "de": "Die Sitzungszone steht im globalen Speicher der Funktionsgruppe. Hier wird sie nicht gesetzt. Fällt die Eingabe in die Lücke der Umstellung, rechnet der Baustein mit dem Folgetag und setzt die Kennung.",
+        "en": "The session zone lives in the global memory of the function group. It is not set here. If the input falls into the gap of the switch, the module uses the next day and sets the indicator."
       }
     },
     {
@@ -1482,8 +1482,8 @@
         ]
       },
       "note": {
-        "de": "Die Sitzungszone steht im globalen Speicher der Funktionsgruppe und wird hier nicht gesetzt.",
-        "en": "The session zone lives in the global memory of the function group and is not set here."
+        "de": "Die Sitzungszone steht im globalen Speicher der Funktionsgruppe. Hier wird sie nicht gesetzt.",
+        "en": "The session zone lives in the global memory of the function group. It is not set here."
       }
     },
     {
@@ -1637,8 +1637,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet immer in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, always converts into the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet immer in die Benutzerzone.",
+        "en": "No zone parameter, always converts into the user zone."
       }
     },
     {
@@ -1664,8 +1664,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, liest die Eingabe immer in der Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, always reads the input in the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, liest die Eingabe immer in der Benutzerzone.",
+        "en": "No zone parameter, always reads the input in the user zone."
       }
     },
     {
@@ -1693,8 +1693,8 @@
         ]
       },
       "note": {
-        "de": "Macht aus einer Zone den Namen einer Versatzzone (UTC+n) für den aktuellen Zeitpunkt. Laut Quelltext wird das Vorzeichen bei jedem Versatz ungleich null auf + gesetzt, westlich von UTC vermutlich falsch. Für CET und CEST hat das keine Folgen.",
-        "en": "Turns a zone into the name of an offset zone (UTC+n) for the current instant. According to the source the sign is set to + for every non-zero offset, probably wrong west of UTC. No effect for CET and CEST."
+        "de": "Macht aus einer Zone den Namen einer Versatzzone, UTC+n, für den aktuellen Zeitpunkt. Laut Quelltext bekommt jeder Versatz ungleich null ein +, westlich von UTC vermutlich falsch. Für CET und CEST ohne Folgen.",
+        "en": "Turns a zone into the name of an offset zone, UTC+n, for the current instant. According to the source every non-zero offset gets a +, probably wrong west of UTC. No effect for CET and CEST."
       }
     },
     {
@@ -1861,8 +1861,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -2094,8 +2094,8 @@
         ]
       },
       "note": {
-        "de": "Rechnet keine Zone um, zerlegt den Zeitstempel nur in Datum und Zeit.",
-        "en": "Does not convert a zone, only splits the time stamp into date and time."
+        "de": "Zerlegt den Zeitstempel in Datum und Zeit, ohne Zone.",
+        "en": "Splits the time stamp into date and time, without a zone."
       }
     },
     {
@@ -2121,8 +2121,8 @@
         ]
       },
       "note": {
-        "de": "Rechnet keine Zone um, zerlegt den Zeitstempel nur in Datum und Zeit. Ohne Zonenparameter nimmt der Baustein seine Standardzone.",
-        "en": "Does not convert a zone, only splits the time stamp into date and time. Without the zone parameter the module takes its default zone."
+        "de": "Zerlegt den Zeitstempel in Datum und Zeit, ohne Zone. Ohne Zonenparameter nimmt der Baustein seine Standardzone.",
+        "en": "Splits the time stamp into date and time, without a zone. Without the zone parameter the module takes its default zone."
       }
     },
     {
@@ -2276,8 +2276,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -2303,8 +2303,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -2411,8 +2411,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -2438,8 +2438,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -2531,8 +2531,8 @@
         ]
       },
       "note": {
-        "de": "Beide Systeme melden bei jedem Aufruf einen Kurzdump SYNTAX_ERROR im Baustein selbst. Der Wert bleibt als Messergebnis stehen.",
-        "en": "Both systems raise a SYNTAX_ERROR short dump inside the module on every call. The value stays as the measured result."
+        "de": "Beide Systeme melden bei jedem Aufruf den Kurzdump SYNTAX_ERROR im Baustein selbst.",
+        "en": "Both systems raise the short dump SYNTAX_ERROR inside the module on every call."
       }
     },
     {
@@ -2559,8 +2559,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs. Beide Systeme melden bei jedem Aufruf einen Kurzdump SYNTAX_ERROR im Baustein selbst. Der Wert bleibt als Messergebnis stehen.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run. Both systems raise a SYNTAX_ERROR short dump inside the module on every call. The value stays as the measured result."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Beide Systeme melden bei jedem Aufruf den Kurzdump SYNTAX_ERROR im Baustein selbst.",
+        "en": "No zone parameter, converts with the user zone. Both systems raise the short dump SYNTAX_ERROR inside the module on every call."
       }
     },
     {
@@ -2586,8 +2586,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -2633,8 +2633,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -2661,8 +2661,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -2770,8 +2770,8 @@
         }
       },
       "note": {
-        "de": "Typen TIMESTAMP = TIMESTAMP gewählt, die Signatur ist generisch typisiert.",
-        "en": "Types TIMESTAMP = TIMESTAMP chosen, the signature is typed generically."
+        "de": "Die Signatur ist generisch typisiert. Gewählt ist der Typ TIMESTAMP.",
+        "en": "The signature is typed generically. The type TIMESTAMP is chosen."
       }
     },
     {
@@ -4023,8 +4023,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4106,8 +4106,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4135,8 +4135,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4457,8 +4457,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4485,8 +4485,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4514,8 +4514,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4543,8 +4543,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4571,8 +4571,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4600,8 +4600,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4629,8 +4629,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4658,8 +4658,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -4746,8 +4746,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -6137,8 +6137,8 @@
         ]
       },
       "note": {
-        "de": "Rechnet mit festem Versatz (hier 3600 s) und Sommerzeitkennzeichen, ohne Zone. Das Ergebnis ist ein CO-PA-Zählwert (Sekunden seit 1980, mal 10000).",
-        "en": "Works with a fixed offset (here 3600 s) and the daylight saving flag, with no zone. The result is a CO-PA counter (seconds since 1980, times 10000)."
+        "de": "Rechnet mit festem Versatz, hier 3600 s, und Sommerzeitkennzeichen, ohne Zone. Das Ergebnis ist ein CO-PA-Zählwert: Sekunden seit 1980, mal 10000.",
+        "en": "Works with a fixed offset, here 3600 s, and the daylight saving flag, without a zone. The result is a CO-PA counter: seconds since 1980, times 10000."
       }
     },
     {
@@ -6285,8 +6285,8 @@
         ]
       },
       "note": {
-        "de": "Rechnet von der Zone der Eingabe in die Konfigurationszone (hier UTC). Sind beide Zonen gleich, wird nur verkettet.",
-        "en": "Converts from the zone of the input to the configuration zone (here UTC). If both zones are equal, the values are only concatenated."
+        "de": "Rechnet von der Zone der Eingabe in die Konfigurationszone, hier UTC. Sind beide Zonen gleich, werden die Werte verkettet.",
+        "en": "Converts from the zone of the input to the configuration zone, here UTC. If both zones are equal, the values are concatenated."
       }
     },
     {
@@ -7369,8 +7369,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {
@@ -7396,8 +7396,8 @@
         ]
       },
       "note": {
-        "de": "Kein Zonenparameter, rechnet in die Benutzerzone. Die steht im Systemblock des Laufs.",
-        "en": "No zone parameter, converts with the user zone. That one is in the system block of the run."
+        "de": "Kein Zonenparameter, rechnet in die Benutzerzone.",
+        "en": "No zone parameter, converts into the user zone."
       }
     },
     {

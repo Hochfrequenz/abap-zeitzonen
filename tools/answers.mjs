@@ -112,8 +112,8 @@ ENDCASE.`,
     avoid: [{
       api: UTC2SYST,
       reason: {
-        de: 'weicht in der doppelten Stunde vom Kalender ab, aus 00:30 UTC wird 02:15 statt 02:30',
-        en: 'departs from the calendar in the repeated hour, 00:30 UTC becomes 02:15 instead of 02:30',
+        de: 'liefert in der doppelten Stunde 02:15 für 00:30 UTC, richtig ist 02:30',
+        en: 'gives 02:15 for 00:30 UTC in the repeated hour, the right value is 02:30',
       },
     }],
     proof: [
@@ -162,8 +162,8 @@ ENDIF.`,
     avoid: [{
       api: SYST2UTC,
       reason: {
-        de: 'kein Fehler (`sy-subrc` 0), das Ziel bleibt unverändert',
-        en: 'no error (`sy-subrc` 0), the target stays unchanged',
+        de: '`sy-subrc` bleibt 0 und das Ziel unverändert',
+        en: '`sy-subrc` stays 0 and the target unchanged',
       },
     }],
     proof: [
@@ -180,8 +180,8 @@ ENDIF.`,
     title: { de: 'Doppelte Stunde (Oktober)', en: 'Repeated hour (October)' },
     api: CDTS,
     summary: {
-      de: 'Am 25.10.2026 gibt es 02:00 bis 02:59:59 zweimal. Ohne Angabe gilt die erste Lesart (Sommerzeit). Mit `DAYLIGHT SAVING TIME` legst du sie fest: `\'X\'` Sommerzeit, `\' \'` Winterzeit.',
-      en: 'On 25 October 2026 02:00 to 02:59:59 happens twice. Without a flag the first reading (summer time) applies. With `DAYLIGHT SAVING TIME` you pick one: `\'X\'` summer time, `\' \'` winter time.',
+      de: 'Am 25.10.2026 gibt es 02:00 bis 02:59:59 zweimal. Ohne Angabe gilt die erste Lesart, die Sommerzeit. Mit `DAYLIGHT SAVING TIME` wählst du: `\'X\'` Sommerzeit, `\' \'` Winterzeit.',
+      en: 'On 25 October 2026 02:00 to 02:59:59 happens twice. Without a flag the first reading, summer time, applies. With `DAYLIGHT SAVING TIME` you pick: `\'X\'` summer time, `\' \'` winter time.',
     },
     snippet: {
       de: `DATA lv_utc TYPE timestamp.
@@ -210,8 +210,8 @@ ENDIF.`,
     avoid: [{
       api: SYST2UTC,
       reason: {
-        de: 'liefert für 02:30 den Wert 01:00 UTC, weder 00:30 noch 01:30',
-        en: 'gives 01:00 UTC for 02:30, neither 00:30 nor 01:30',
+        de: 'liefert 01:00 UTC für 02:30, richtig sind 00:30 und 01:30',
+        en: 'gives 01:00 UTC for 02:30, the right values are 00:30 and 01:30',
       },
     }],
     proof: [
@@ -227,8 +227,8 @@ ENDIF.`,
     title: { de: 'Aktuelle Zeit', en: 'Current time' },
     api: 'tz_utc_systemclock',
     summary: {
-      de: 'Aktuelles UTC kommt von `TZ_UTC_SYSTEMCLOCK` (R/3 und S/4, nicht freigegeben), die Ortszeit des Benutzers von `TZ_USER_SYSTEMCLOCK`. Was `GET TIME STAMP FIELD` und `utclong_current( )` liefern, steht nicht in der Messung.',
-      en: 'Current UTC comes from `TZ_UTC_SYSTEMCLOCK` (R/3 and S/4, not released), the user local time from `TZ_USER_SYSTEMCLOCK`. What `GET TIME STAMP FIELD` and `utclong_current( )` return is not in the measurement.',
+      de: '`TZ_UTC_SYSTEMCLOCK` liefert das aktuelle UTC, auf R/3 und S/4. Der Baustein ist nicht freigegeben. Die Ortszeit des Benutzers kommt von `TZ_USER_SYSTEMCLOCK`. `GET TIME STAMP FIELD` und `utclong_current( )` sind nicht gemessen.',
+      en: '`TZ_UTC_SYSTEMCLOCK` returns the current UTC, on R/3 and S/4. The function module is not released. The user local time comes from `TZ_USER_SYSTEMCLOCK`. `GET TIME STAMP FIELD` and `utclong_current( )` are not measured.',
     },
     snippet: {
       de: `DATA: lv_date TYPE d, lv_time TYPE t, lv_ts TYPE timestamp.
@@ -257,8 +257,8 @@ ENDIF.
     avoid: [{
       api: 'cl_abap_context_info_get_system_time',
       reason: {
-        de: 'liefert UTC, nicht die Ortszeit des Systems (nur S/4)',
-        en: 'returns UTC, not the system local time (S/4 only)',
+        de: 'liefert UTC. Gibt es nur auf S/4',
+        en: 'returns UTC. Exists on S/4 only',
       },
     }],
     proof: [

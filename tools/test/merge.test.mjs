@@ -170,7 +170,7 @@ test('measured api metadata beats absent metadata, whatever the run order', () =
   }
 });
 
-test('skipped catalogue entries join not_measured, all sorted by api id, with the SAP name', () => {
+test('skipped catalogue entries stay out of not_measured; hand-written ones get the SAP name', () => {
   const x = input();
   const entry = { kind: 'function', package: 'P', released_cloud: false, direction: 'lookup', systems: ['r3'] };
   x.apis = {
@@ -183,11 +183,7 @@ test('skipped catalogue entries join not_measured, all sorted by api id, with th
   };
   const hand = load('empfehlungen.json').not_measured;
   assert.deepEqual(hand.map((n) => n.api), ['cl_abap_tstmp']);
-  assert.deepEqual(merge(x).not_measured, [
-    { api: 'a_skip', name: 'A_NAME', reason: { de: 'a', en: 'a' } },
-    { ...hand[0], name: 'CL_ABAP_TSTMP' },
-    { api: 'zz_skip', name: 'ZZ', reason: { de: 'z', en: 'z' } },
-  ]);
+  assert.deepEqual(merge(x).not_measured, [{ ...hand[0], name: 'CL_ABAP_TSTMP' }]);
 });
 
 test('merge works without a catalogue', () => {
@@ -202,4 +198,16 @@ test('the note of a catalogue entry is added to the measured api', () => {
   const apis = merge(x).apis;
   assert.deepEqual(apis.find((a) => a.id === 'convert_time_stamp').note, note);
   assert.ok(apis.filter((a) => a.id !== 'convert_time_stamp').every((a) => !('note' in a)));
+});
+
+test('real data: clock readers are not marked as differing between R/3 and S/4, real differences are', async () => {
+  const { loadData } = await import('../build.mjs');
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data');
+  const m = merge(loadData(root));
+  const differs = (api) => Object.values(m.matrix[api] ?? {}).some((c) => c.differs);
+  // Ignores the input and returns the current time: differs only by time of measurement.
+  assert.equal(differs('cl_swf_utl_timecalc_input_local_to_utc'), false);
+  assert.equal(differs('tz_location_systemclock'), false);
+  // Real difference at the autumn switch.
+  assert.equal(m.matrix.cl_abap_tstmp_systemtstmp_utc2syst['he-umschalt/vor'].differs, true);
 });

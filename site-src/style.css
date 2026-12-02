@@ -23,6 +23,8 @@
   --alv-zebra: #eef1f6;
   --diff: #fff1b8;
   --diff-ink: #5c4200;
+  --dev: #fbdcd3;
+  --dev-ink: #5e1a0b;
   --not-measured: #5a5a5a;
   --focus: #000;
   --muted-ink: #333;
@@ -620,6 +622,20 @@ pre.code {
   box-shadow: inset 3px 0 0 var(--diff-ink);
 }
 
+.cell.deviates {
+  color: var(--dev-ink);
+  background: var(--dev);
+  box-shadow: inset 3px 0 0 var(--dev-ink);
+}
+
+.cell.deviates.differs {
+  box-shadow: inset 3px 0 0 var(--dev-ink), inset 6px 0 0 var(--diff-ink);
+}
+
+.dev-majority {
+  font-size: 1rem;
+}
+
 .diff-mark {
   display: block;
   font-weight: bold;
@@ -987,7 +1003,8 @@ pre.code {
     border: 1px solid canvastext;
   }
 
-  .cell.differs {
+  .cell.differs,
+  .cell.deviates {
     border: 2px solid canvastext;
   }
 
@@ -1004,4 +1021,43 @@ pre.code {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.answer-box {
+  min-width: 0;
+  padding: 0.5rem 0.75rem 0.6rem;
+  border: 1px solid var(--shadow);
+  box-shadow: inset 1px 1px 0 var(--light), 1px 1px 0 var(--light);
+}
+
+.answer-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.answer-box p {
+  margin: 0.3rem 0;
+}
+
+.answer-box pre.code {
+  font-size: 0.9rem;
+}
+
+.copy-button {
+  display: none;
+}
+
+.js .copy-button {
+  display: inline-flex;
+}
+
+.legend {
+  max-width: 60rem;
 }

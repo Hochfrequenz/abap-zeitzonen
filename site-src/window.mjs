@@ -144,6 +144,19 @@ const FUNCTIONS = {
   cancel,
   print: () => window.print(),
   help: openHelp,
+  // Copies the text of the element named by data-target; the label says
+  // "copied" for a moment (data-done).
+  copy: (button) => {
+    const source = doc.getElementById(button.dataset.target || '');
+    if (!source || !navigator.clipboard) return;
+    navigator.clipboard.writeText(source.textContent || '').then(() => {
+      const label = button.textContent;
+      button.textContent = button.dataset.done || label;
+      setTimeout(() => {
+        button.textContent = label;
+      }, 1500);
+    }, () => {});
+  },
   // Closes the dialog the button belongs to (not just any open one).
   'close-dialog': (button) => {
     const dialog = button ? button.closest('dialog') : null;

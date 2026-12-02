@@ -8,6 +8,9 @@ export const CELL_TEXT = {
   notMeasured: { de: 'nicht gemessen', en: 'not measured' },
   notOnSystem: { de: 'auf diesem System nicht vorhanden', en: 'not available on this system' },
   differs: { de: 'weicht ab', en: 'differs' },
+  deviates: { de: 'weicht von vergleichbaren APIs ab', en: 'differs from comparable APIs' },
+  deviatesMajority: { de: 'Mehrheit', en: 'Majority' },
+  deviatesMore: { de: '+{0} weitere', en: '+{0} more' },
   bothSystems: { de: 'beide Systeme', en: 'both systems' },
   allSystems: { de: 'alle Systeme', en: 'all systems' },
   result: { de: 'Ergebnis', en: 'Result' },
@@ -137,7 +140,7 @@ export function cellEntries(cell, cols, labels, lang) {
       const r = cell?.runs[run];
       if (!r && cell?.absent?.includes(run)) return { run, notMeasured: false, absent: true, differs: false, lines: [] };
       if (!r) return { run, notMeasured: true, differs: false, lines: [] };
-      return { run, notMeasured: false, differs: Boolean(cell.differs), lines: resultLines(r, lang) };
+      return { run, notMeasured: false, differs: Boolean(cell.differs), deviates: cell.deviates?.[run], lines: resultLines(r, lang) };
     });
   }
   if (!cell || Object.keys(cell.runs).length === 0) {
@@ -149,7 +152,7 @@ export function cellEntries(cell, cols, labels, lang) {
   }
   const present = Object.keys(cell.runs);
   const run = cols.runs.find((r) => present.includes(r)) ?? present[0];
-  const entry = { run, notMeasured: false, differs: false, lines: resultLines(cell.runs[run], lang) };
+  const entry = { run, notMeasured: false, differs: false, deviates: cell.deviates?.[run], lines: resultLines(cell.runs[run], lang) };
   if (cols.runs.length > 1 && present.length < cols.runs.length) {
     entry.onlyOn = fill(CELL_TEXT.onlyOn[lang], present.map((r) => labels.get(r)).join(', '));
   }

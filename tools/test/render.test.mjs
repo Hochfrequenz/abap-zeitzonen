@@ -412,7 +412,7 @@ test('an unknown release state renders as unknown', () => {
   }
 });
 
-test('known, not measured: the heading does not promise a later measurement, the SAP name is shown', () => {
+test('known, not measured: the heading does not promise a later measurement, skip entries are not listed', () => {
   assert.equal(T.notMeasuredHeading.de, 'Bekannt, nicht gemessen');
   assert.equal(T.notMeasuredHeading.en, 'Known, not measured');
   const input = fixtureInput();
@@ -421,8 +421,9 @@ test('known, not measured: the heading does not promise a later measurement, the
   try {
     for (const lang of ['de', 'en']) {
       const overview = readFileSync(path.join(out.dir, lang, 'api', 'index.html'), 'utf8');
-      assert.ok(overview.includes('<code>TZON_SYS_DEFAULT</code>'), `${lang}: SAP name`);
-      assert.ok(!overview.includes('<code>tzon_sys_default</code>'), `${lang}: not the id`);
+      // Skipped catalogue entries have no result anywhere and are not listed.
+      assert.ok(!overview.includes('TZON_SYS_DEFAULT'), `${lang}: skip entry not listed`);
+      assert.ok(!overview.includes('tzon_sys_default'), `${lang}: skip id not listed`);
       // A hand-written entry without a catalogue entry keeps its id.
       assert.ok(overview.includes('<code>cl_abap_tstmp</code>'), `${lang}: id fallback`);
     }

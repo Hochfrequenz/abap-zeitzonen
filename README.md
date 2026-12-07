@@ -1,5 +1,10 @@
 # abap-zeitzonen
 
+> [!TIP]
+> 🇩🇪 Die Website ist über [hochfrequenz.github.io/abap-zeitzonen](https://hochfrequenz.github.io/abap-zeitzonen/de/index.html) erreichbar. Dieses Repository enthält nur den Quellcode.
+>
+> 🇬🇧 Ther website is availble at [hochfrequenz.github.io/abap-zeitzonen](https://hochfrequenz.github.io/abap-zeitzonen/en/index.html). This repository only contains its source code.
+
 ## Deutsch
 
 Wie rechnet SAP zwischen deutscher Zeit (MEZ/MESZ) und UTC um? Die Seite sammelt die Messwerte. Node-Skripte ohne npm-Abhängigkeiten bauen aus den JSON-Daten eine statische Seite auf Deutsch und Englisch. Das ABAP-Messpaket liegt in `src/` (abapGit-Format).
